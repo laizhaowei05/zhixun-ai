@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智训 · 教师决策台</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <header class="app-nav">
+    <div class="app-brand">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <path d="M2 15h16" stroke="var(--line-2)" stroke-width="1"></path>
+        <path d="M4 4v11M10 2v13M16 5v10" stroke="var(--accent)" stroke-width="1.5"></path>
+        <circle cx="4" cy="4" r="2" fill="var(--py)"></circle>
+        <circle cx="16" cy="5" r="2" fill="var(--sql)"></circle>
+      </svg>
+      <span>智训</span>
+      <span class="brand-sub">教师决策台</span>
+    </div>
+    <nav class="app-nav-links">
+      <a class="app-nav-link" href="index.html">总览</a>
+      <a class="app-nav-link" href="student.html">实训工作台</a>
+      <a class="app-nav-link is-active" href="teacher.html">教师决策台</a>
+    </nav>
+    <div class="row">
+      <span class="chip" id="backend-chip">数据源：待载入</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="refresh-btn">刷新数据</button>
+    </div>
+  </header>
+
+  <main class="app-main t-console stack">
+
+    <!-- ===================== 0. 这一页是干什么的 ===================== -->
+    <section class="page-intro">
+      <div class="page-intro-lead">
+        <h1 class="page-intro-title">这一节课，学生卡在哪个概念上？</h1>
+        <p class="page-intro-sub">
+          学生在实训里犯的错已经按<strong>认知类型</strong>归好类了。往下看三块：
+          <strong>①下一步该补讲什么</strong>、<strong>②谁需要你单独找一下</strong>、<strong>③哪些毛病是跨课程的同一个洞</strong>。
+          拖动右上角的「严格度」可以决定 AI 这节课帮学生帮到哪一级。
+        </p>
+      </div>
+      <ol class="step-list">
+        <li class="step-item"><span class="step-no">1</span><span>看教学建议</span></li>
+        <li class="step-item"><span class="step-no">2</span><span>看需人工介入名单</span></li>
+        <li class="step-item"><span class="step-no">3</span><span>看跨系统关联</span></li>
+        <li class="step-item"><span class="step-no">4</span><span>调严格度定 AI 帮多少</span></li>
+      </ol>
+    </section>
+
+    <!-- ===================== 1. 班级工具条 + 严格度 ===================== -->
+    <div class="t-topbar">
+      <div class="stack">
+        <div class="panel-title">班级教学决策</div>
+        <div class="row small muted" id="t-meta">
+          <span>正在载入班级数据…</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="small muted" for="class-input">班级</label>
+        <input class="class-select" id="class-input" list="zx-class-list" value="default" spellcheck="false">
+        <datalist id="zx-class-list"><option value="default"></option></datalist>
+        <button type="button" class="btn btn-ghost btn-sm" id="class-load">切换</button>
+      </div>
+
+      <div class="strictness" id="strictness-box">
+        <div class="row">
+          <span class="panel-title">严格度</span>
+          <span class="strictness-value mono num" id="strictness-value">—</span>
+          <span class="chip" id="maxlevel-chip">AI 最多帮到 —</span>
+        </div>
+        <input type="range" class="strictness-slider" id="strictness-slider"
+               min="0" max="1" step="0.05" value="0.5" aria-label="严格度">
+        <div class="small muted" id="strictness-note">
+          往右拖 = 更严格 = AI 帮得更少（只定位、不点概念）；往左拖 = 放开到完整讲解。
+          拖动即时生效，松手后写入服务端，学生端会在 15 秒内同步锁死对应等级。
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== 2. 教学建议（最重要，放前面） ===================== -->
+    <div class="grid grid-2">
+      <section class="panel">
+        <div class="panel-head">
+          <span class="panel-title">① 下一步该补讲什么（教学建议）</span>
+          <span class="chip">每条都带依据</span>
+        </div>
+        <div class="panel-body">
+          <div class="t-remind" id="t-remind"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <span class="panel-title">② 谁需要单独找一下</span>
+          <span class="chip chip-warn">引导到 L3 以上仍没做对</span>
+        </div>
+        <div class="panel-body">
+          <div class="t-tables" id="t-needs"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== 3. 跨系统关联（本项目的独有证据） ===================== -->
+    <section class="panel">
+      <div class="panel-head">
+        <span class="panel-title">③ 跨课程的同一个洞（同一认知类型在 Python 与 SQL 都被检出）</span>
+        <span class="chip chip-cet">这是智训独有的能力</span>
+      </div>
+      <div class="panel-body stack">
+        <div class="small muted">
+          左边这些学生，在 Python 实训里暴露过的毛病，到了 SQL 实训又会以另一种写法出现。
+          传统工具会把它们记成两门课各扣一次分；智训把它们关联成同一个洞，并且在第二次提前介入。
+        </div>
+        <div class="t-cross" id="t-cross"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. 班级全景 ===================== -->
+    <section class="panel">
+      <div class="panel-head">
+        <span class="panel-title">班级教学 KPI</span>
+        <span class="chip mono">来自学生真实实训记录</span>
+      </div>
+      <div class="panel-body">
+        <div class="t-kpis" id="t-kpis"></div>
+      </div>
+    </section>
+
+    <div class="grid grid-2">
+      <section class="panel">
+        <div class="panel-head">
+          <span class="panel-title">认知错误类型分布</span>
+          <span class="chip">按 Python / SQL 分段</span>
+        </div>
+        <div class="panel-body">
+          <div class="t-cet-chart" id="t-cet-chart"></div>
+        </div>
+      </section>
+
+      <!-- ===================== 5. 严格度效果预览 ===================== -->
+      <section class="panel">
+        <div class="panel-head">
+          <span class="panel-title">严格度效果：AI 这节课最多帮到哪一级</span>
+          <span class="chip">只描述边界，不展示内容</span>
+        </div>
+        <div class="panel-body stack">
+          <div class="ladder" id="t-ladder" role="list" aria-label="干预阶梯锁死预览"></div>
+          <div class="budget">
+            <div class="row">
+              <div class="budget-label" id="t-budget-label">干预强度上限</div>
+              <span class="spacer"></span>
+              <span id="t-budget-ring" aria-hidden="true"></span>
+            </div>
+            <div class="budget-bar"><div class="budget-fill" id="t-budget-fill"></div></div>
+          </div>
+          <div class="small muted" id="t-budget-note">以当前严格度推导的上限预览；服务端返回的上限优先。</div>
+          <div id="t-ladder-detail"></div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+</div>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/anime.min.js"></script>
+<script src="lib/lottie.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/teacher.js"></script>
+</body>
+</html>

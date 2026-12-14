@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智训 · 实训工作台</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ============================== 顶栏 ============================== -->
+  <header class="app-nav">
+    <div class="app-brand">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <path d="M2 15h16" stroke="var(--line-2)" stroke-width="1"></path>
+        <path d="M4 4v11M10 2v13M16 5v10" stroke="var(--accent)" stroke-width="1.5"></path>
+        <circle cx="4" cy="4" r="2" fill="var(--py)"></circle>
+        <circle cx="16" cy="5" r="2" fill="var(--sql)"></circle>
+      </svg>
+      <span>智训</span>
+      <span class="brand-sub">实训工作台</span>
+    </div>
+    <nav class="app-nav-links">
+      <a class="app-nav-link" href="index.html">总览</a>
+      <a class="app-nav-link is-active" href="student.html">实训工作台</a>
+      <a class="app-nav-link" href="teacher.html">教师决策台</a>
+    </nav>
+    <div class="row">
+      <span class="chip" id="student-chip" title="当前学生（可用 ?student_id= 覆盖）">S01</span>
+      <div class="mode-switch" id="mode-switch" title="演示用：切换引导 / 对照 / 未受助测试">
+        <span class="mode-switch-label">演示模式</span>
+        <button type="button" class="mode-pill is-active" data-mode="guided">引导</button>
+        <button type="button" class="mode-pill" data-mode="control">对照</button>
+        <button type="button" class="mode-pill" data-mode="test">未受助测试</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="exp-banner is-test" id="exp-banner" hidden>
+    <span class="mono">未受助测试</span>
+    <span>本任务不提供任何 AI 帮助（后端同步拒绝，界面不可绕过）。请独立完成，用于检验是否真正掌握。</span>
+  </div>
+
+  <main class="app-main stack">
+
+    <!-- ===================== 0. 新手引导：先告诉他怎么用 ===================== -->
+    <section class="page-intro">
+      <div class="page-intro-lead">
+        <h1 class="page-intro-title">做一题，被卡住时让 AI 只给你「刚好够用」的提示</h1>
+        <p class="page-intro-sub">
+          右边是题目，中间改代码，点「运行」看结果。如果没通过，AI 会先只告诉你<strong>哪里错</strong>，
+          还不行再告诉你<strong>是哪一类概念</strong>——它不会直接把答案给你。你自己改对之后，系统才承认你掌握了。
+        </p>
+      </div>
+      <ol class="step-list">
+        <li class="step-item"><span class="step-no">1</span><span>读右边题目要求</span></li>
+        <li class="step-item"><span class="step-no">2</span><span>在中间改代码</span></li>
+        <li class="step-item"><span class="step-no">3</span><span>点「运行」看是否通过</span></li>
+        <li class="step-item"><span class="step-no">4</span><span>没通过就看 AI 提示，自己改</span></li>
+      </ol>
+    </section>
+
+    <!-- ===================== 1. 任务工具条 ===================== -->
+    <div class="work-topbar" id="work-topbar">
+      <div class="stack task-headline">
+        <div class="task-title" id="task-title">正在载入任务…</div>
+        <div class="row small muted" id="task-meta">
+          <span id="task-env-note">环境：Python</span>
+          <span class="divider"></span>
+          <span class="muted">预计 5 分钟</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="small muted" for="task-select">切换任务</label>
+        <select class="class-select task-select" id="task-select"></select>
+      </div>
+
+      <div class="env-switch" id="env-switch" title="切换实训环境：Python 或 SQL">
+        <button type="button" class="env-pill is-active" data-env="python">Python</button>
+        <button type="button" class="env-pill" data-env="sql">SQL</button>
+      </div>
+
+      <div class="run-actions">
+        <span class="chip" id="strict-chip" title="教师端设置的严格度：越高，AI 帮得越少">严格度 —</span>
+        <span class="chip" id="cap-chip" title="本班设定：AI 这节课最多帮到哪一级">AI 上限 —</span>
+      </div>
+    </div>
+
+    <!-- ===================== 2. 三区主布局 ===================== -->
+    <div class="work-grid" id="work-grid">
+
+      <!-- ---------- 右：题目（移动端会排到最前） ---------- -->
+      <aside class="stack col-task">
+        <section class="panel panel-task">
+          <div class="panel-head">
+            <span class="panel-title">题目要求</span>
+            <span class="chip chip-env" id="task-env-chip">Python</span>
+          </div>
+          <div class="panel-body stack">
+
+            <!-- 第一步引导条：首次进入可见、可永久关闭（不做全屏遮罩式引导） -->
+            <div class="first-step" id="first-step">
+              <span class="first-step-mark" aria-hidden="true">1</span>
+              <span class="first-step-text" id="first-step-text">
+                第一步：先点下面的「运行代码」跑一遍 —— 现在不用改代码，先看看系统怎么说。
+              </span>
+              <button type="button" class="first-step-close" id="first-step-close" aria-label="不再显示这一步提示">知道了</button>
+            </div>
+
+            <div class="task-desc" id="task-desc">正在载入题目…</div>
+
+            <div class="callout">
+              <div class="callout-title">怎么算通过</div>
+              <div class="small muted">
+                提交后由<strong>执行器与单元测试</strong>逐条判定（含边界用例），不靠 AI 判断。
+                全部用例通过才算这道题做对——这也是「掌握」唯一承认的证据。
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><span class="panel-title">常见错误</span></div>
+          <div class="panel-body stack small muted">
+            <div class="hint-line"><span class="chip chip-warn">顺序</span>先算哪个、后算哪个——乘除会先于加减，<span class="mono">AND</span> 会先于 <span class="mono">OR</span>。</div>
+            <div class="hint-line"><span class="chip chip-warn">类型</span>文本和数字不能直接相加；输入读进来默认是字符串。</div>
+            <div class="hint-line"><span class="chip chip-warn">边界</span>序号从 0 开始；区间是左闭右开；空数据要单独考虑。</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <span class="panel-title">解题进度</span>
+            <span class="chip" id="kdp-progress-chip">决策点</span>
+          </div>
+          <div class="panel-body stack">
+            <div class="kdp-strip" id="kdp-strip"></div>
+            <div class="small muted">
+              这是这道题的关键决策点。你每写出对应的代码结构，进度就会往前走一格——
+              <strong>只有走到某个决策点，AI 才有资格介入</strong>，不会在你还没动手时就插嘴。
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- ---------- 中：代码 + 运行结果 ---------- -->
+      <div class="stack col-code">
+        <section class="panel editor-panel">
+          <div class="panel-head">
+            <span class="panel-title">代码编辑区</span>
+            <div class="editor-toolbar">
+              <span class="chip chip-env" id="editor-env-chip">Python</span>
+              <span class="chip mono" id="editor-cursor">1:1</span>
+              <span class="small muted">Ctrl / Cmd + Enter 运行</span>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="editor-mount"></div>
+          </div>
+        </section>
+
+        <section class="panel panel-result">
+          <div class="panel-head">
+            <span class="panel-title">运行结果</span>
+            <div class="row">
+              <span class="chip" id="run-status">尚未运行</span>
+              <span class="chip mono" id="run-duration">—</span>
+            </div>
+          </div>
+          <div class="panel-body stack">
+            <div class="runbar" id="runbar">
+              <div class="run-out" id="run-out">
+                <div class="empty">点下面的「运行代码」开始。如果没通过，这里会告诉你错在哪一行。</div>
+              </div>
+              <div class="run-meta" id="run-meta"></div>
+            </div>
+            <div id="tests-box"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ---------- 左：AI 教练（默认收起，只留浮标） ---------- -->
+      <aside class="stack col-tutor" id="col-tutor" hidden>
+        <section class="panel tutor-panel" id="tutor-panel">
+          <div class="panel-head">
+            <span class="panel-title">AI 教练</span>
+            <div class="row">
+              <span class="chip" id="mode-chip">引导模式</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="tutor-hide-btn" title="收起 AI 面板，自己先试">收起</button>
+            </div>
+          </div>
+          <div class="panel-body stack">
+
+            <div class="tutor-current">
+              <div class="row">
+                <span class="label">本次提示等级</span>
+                <span class="spacer"></span>
+                <span class="tutor-level-badge" id="tutor-level-badge">L0 不介入</span>
+              </div>
+              <div class="small muted" id="tutor-level-hint">
+                还没给过提示。运行失败后，AI 会从最低一级开始。
+              </div>
+            </div>
+
+            <details class="fold">
+              <summary class="fold-summary">四级提示分别给多少帮助</summary>
+              <div class="ladder" id="ladder" role="list" aria-label="干预阶梯 L0–L4"></div>
+              <div id="ladder-detail"></div>
+              <div class="small muted">点任意一级，看它会做什么、被禁止做什么。</div>
+            </details>
+
+            <div class="budget" id="budget">
+              <div class="row">
+                <div class="budget-label" id="budget-label">帮助预算</div>
+                <span class="spacer"></span>
+                <span id="budget-ring" aria-hidden="true"></span>
+              </div>
+              <div class="budget-bar"><div class="budget-fill" id="budget-fill"></div></div>
+              <div class="small muted">
+                提示用得越多，预算降得越快；预算见底时，AI 会自动少帮一点，逼你自己想。
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="stream-title">提示记录</div>
+            <div class="tutor-stream" id="tutor-stream">
+              <div class="empty">还没有提示。先点「运行代码」——只有真的运行过，AI 才看得到你卡在哪。</div>
+            </div>
+          </div>
+
+          <div class="ai-locked" id="ai-locked" hidden>
+            <div class="lockout">
+              <div class="lockout-title">本任务不提供 AI 帮助</div>
+              <div class="lockout-hint">
+                未受助测试进行中：界面不可绕过，后端同样拒绝（403）。请独立完成，提交仍会被正常判定。
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <span class="panel-title">学习档案</span>
+            <button type="button" class="btn btn-ghost btn-sm provenance-btn" id="state-prov">查看证据</button>
+          </div>
+          <div class="panel-body stack">
+            <div class="tabs" id="profile-tabs">
+              <button type="button" class="tab is-active" data-tab="state">掌握情况</button>
+              <button type="button" class="tab" data-tab="rail">跨系统关联</button>
+            </div>
+
+            <div class="tab-panel" id="tab-state">
+              <div class="small muted tab-lead">
+                三种状态，不是百分比：<span class="chip chip-mini">未触及</span>
+                <span class="chip chip-mini">需引导完成</span>
+                <span class="chip chip-mini chip-ok">可独立完成</span>
+              </div>
+              <div class="learner-state" id="learner-state"></div>
+            </div>
+
+            <div class="tab-panel" id="tab-rail" hidden>
+              <div class="small muted tab-lead">
+                同一个毛病在 Python 和 SQL 里被串起来——这是智训跟普通 AI 助教最大的不同。
+              </div>
+              <div class="rail" id="rail"></div>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+    </div>
+
+    <!-- ===================== 3. 浮动「需要提示吗」入口 ===================== -->
+    <button type="button" class="hint-fab" id="hint-fab" hidden>
+      <span class="hint-fab-label" id="hint-fab-label">需要提示吗？</span>
+      <span class="hint-fab-badge" id="hint-fab-badge" hidden>已给过 L0</span>
+    </button>
+
+    <!-- ===================== 4. 底部常驻动作条 ===================== -->
+    <div class="action-bar" id="action-bar">
+      <div class="row">
+        <button type="button" class="btn btn-primary btn-run" id="run-btn" title="运行代码（Ctrl / Cmd + Enter）">
+          <span class="btn-run-label">运行代码</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="help-btn" title="这几项分别是什么意思">
+          <span class="mono">ⓘ</span> 说明
+        </button>
+      </div>
+      <div class="small muted action-bar-note">
+        本次运行会跑<strong>全部用例（含边界）</strong>并直接计入掌握判定——这是本项目唯一的动作，我们不设"只跑示例"的演示性按钮。
+      </div>
+      <span class="spacer"></span>
+      <div class="row">
+        <span class="chip" id="action-status">尚未运行</span>
+        <span class="small muted" id="action-strict">本班 AI 上限 —</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- 术语说明浮层：用 ⓘ 打开，不用悬停气泡（键盘与移动端都拿得到） -->
+<div class="drawer" id="help-drawer" role="dialog" aria-modal="true" aria-label="术语说明">
+  <div class="drawer-head">
+    <span class="panel-title">几个词的意思</span>
+    <button type="button" class="btn btn-ghost btn-sm" id="help-close">关闭</button>
+  </div>
+  <div class="drawer-body stack">
+    <div class="glossary-item">
+      <div class="glossary-term">运行代码</div>
+      <div class="small muted">执行你的代码并跑<strong>全部用例</strong>，结果直接进入掌握判定。快捷键 <span class="mono">Ctrl / Cmd + Enter</span>。</div>
+    </div>
+    <div class="glossary-item">
+      <div class="glossary-term">提示等级 L0–L4</div>
+      <div class="small muted">
+        指 AI 帮你的深度：<span class="mono">L1</span> 只指出哪一行有问题；
+        <span class="mono">L2</span> 说出是哪一类概念问题；<span class="mono">L3</span> 给带空格的半成品骨架；
+        <span class="mono">L4</span> 完整讲解并追加变式题。<strong>L1–L3 永远不会给出可以直接提交的代码。</strong>
+      </div>
+    </div>
+    <div class="glossary-item">
+      <div class="glossary-term">严格度 / AI 上限</div>
+      <div class="small muted">老师按班级设定的"AI 最多帮到第几级"。上限越低，AI 越少插手；它由服务端强制，不写在提示词里，学生绕不过去。</div>
+    </div>
+    <div class="glossary-item">
+      <div class="glossary-term">帮助预算</div>
+      <div class="small muted">提示是会被消耗的。用得越多预算越低，见底时 AI 会自动再降一级，保护你的独立思考空间。</div>
+    </div>
+    <div class="glossary-item">
+      <div class="glossary-term">三种掌握状态</div>
+      <div class="small muted">
+        <span class="chip chip-mini">未触及</span> 还没碰到这个知识点；
+        <span class="chip chip-mini">需引导完成</span> 出错后靠提示才做对；
+        <span class="chip chip-mini chip-ok">可独立完成</span> 在<strong>没有用 L3 以上提示</strong>的情况下自己做对。
+      </div>
+    </div>
+    <div class="glossary-item">
+      <div class="glossary-term">跨系统关联</div>
+      <div class="small muted">同一个概念漏洞在 Python 与 SQL 里以不同写法出现时，系统会把它认成<strong>同一个洞</strong>，并在你第二次进入同类决策点前提前介入。</div>
+    </div>
+    <div class="glossary-item">
+      <div class="glossary-term">未受助测试</div>
+      <div class="small muted">AI 完全关闭的任务，用来检验你是真的会了，还是只是把答案抄对了。</div>
+    </div>
+  </div>
+</div>
+<div class="drawer-backdrop" id="help-backdrop" hidden></div>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/anime.min.js"></script>
+<script src="lib/lottie.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/student.js"></script>
+<script>
+/* 学习档案的标签切换（纯展示层，与后端无关；student.js 负责往两个面板里渲染内容） */
+(function () {
+  'use strict';
+  var bar = document.getElementById('profile-tabs');
+  if (!bar) return;
+  var panels = { state: document.getElementById('tab-state'), rail: document.getElementById('tab-rail') };
+  bar.addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('.tab') : null;
+    if (!btn || !btn.dataset.tab) return;
+    Array.prototype.forEach.call(bar.querySelectorAll('.tab'), function (b) {
+      b.classList.toggle('is-active', b === btn);
+    });
+    Object.keys(panels).forEach(function (k) {
+      if (panels[k]) panels[k].hidden = (k !== btn.dataset.tab);
+    });
+  });
+})();
+</script>
+</body>
+</html>

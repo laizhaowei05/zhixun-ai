@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智训 · 跨系统认知错误诊断与自适应干预引擎</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<svg class="grain" aria-hidden="true" focusable="false">
+  <filter id="zx-grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence></filter>
+  <rect width="100%" height="100%" filter="url(#zx-grain)"></rect>
+</svg>
+
+<div class="app-shell">
+
+  <header class="app-nav">
+    <div class="app-brand">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <path d="M2 15h16" stroke="var(--line-2)" stroke-width="1"></path>
+        <path d="M4 4v11M10 2v13M16 5v10" stroke="var(--accent)" stroke-width="1.5"></path>
+        <circle cx="4" cy="4" r="2" fill="var(--py)"></circle>
+        <circle cx="16" cy="5" r="2" fill="var(--sql)"></circle>
+      </svg>
+      <span>智训</span>
+      <span class="brand-sub">原型系统</span>
+    </div>
+    <nav class="app-nav-links">
+      <a class="app-nav-link is-active" href="index.html">总览</a>
+      <a class="app-nav-link" href="student.html">实训工作台</a>
+      <a class="app-nav-link" href="teacher.html">教师决策台</a>
+    </nav>
+    <div class="row">
+      <span class="chip" id="backend-chip" title="GET /api/health">服务状态：检测中…</span>
+    </div>
+  </header>
+
+  <main class="app-main stack">
+
+    <!-- ===================== 一、30 秒看懂 ===================== -->
+    <section class="page-intro">
+      <div class="page-intro-lead">
+        <h1 class="page-intro-title">同一个毛病，在 Python 和 SQL 里被认成同一个洞</h1>
+        <p class="page-intro-sub">
+          高职实训课上，学生的一个概念漏洞会在不同课程里反复出现，却从没被联系起来——
+          两门课各扣一次分，洞还在。<strong>智训</strong>把错误归到<strong>认知类型</strong>上：
+          它不直接给答案，而是先只告诉你「哪里错」，还不行再说「是哪一类概念」，
+          你自己改对之后，系统才承认你掌握了；同时把整个过程变成老师下一节课可以直接用的依据。
+        </p>
+      </div>
+      <div class="stack">
+        <div class="row">
+          <span class="chip chip-cet">8 类认知错误类型</span>
+          <span class="chip">四级提示 L0–L4</span>
+          <span class="chip chip-ok">掌握只由执行证据更新</span>
+        </div>
+        <div class="small muted">
+          我们刻意不用「掌握度 71%」这种假精确的数字：学生状态只有三种——
+          未触及 / 需引导完成 / 可独立完成，且每个状态都能点开看到构成它的执行记录。
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 二、核心例证 ===================== -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">为什么说是「同一个洞」：两行代码，一个原因</h2>
+        <span class="chip chip-cet">CET-1 · 执行顺序与优先级误解</span>
+      </div>
+      <div class="panel-body stack">
+        <div class="grid grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Python 实训里</span>
+              <span class="chip chip-env" data-env="python">Python</span>
+            </div>
+            <div class="panel-body stack">
+              <div class="mono num code-line">10 + 20 / 2</div>
+              <div class="kv"><span class="kv-key">机器算出来</span><span class="kv-val mono num">20.0</span></div>
+              <div class="kv"><span class="kv-key">学生以为</span><span class="kv-val mono num">15.0</span></div>
+              <div class="small muted">他以为先加后除；实际上除法先算。</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">SQL 实训里</span>
+              <span class="chip chip-env" data-env="sql">SQL</span>
+            </div>
+            <div class="panel-body stack">
+              <div class="mono num code-line">WHERE a = 1 OR b = 2 AND c = 3</div>
+              <div class="kv"><span class="kv-key">机器解析成</span><span class="kv-val mono num">a = 1 OR (b = 2 AND c = 3)</span></div>
+              <div class="kv"><span class="kv-key">学生以为</span><span class="kv-val mono num">(a = 1 OR b = 2) AND c = 3</span></div>
+              <div class="small muted">他以为从左往右读；实际上 <span class="mono">AND</span> 比 <span class="mono">OR</span> 先结合。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="small muted" style="text-align:center">
+          表层是两门课的两个错误，底层是同一个概念缺失。普通工具记成两次扣分；智训记成同一认知类型的两次检出，
+          并在学生**下一次进入同类决策点之前**提前介入——这就是下面演示里最值得看的一幕。
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 三、两个入口 ===================== -->
+    <section class="grid grid-2">
+      <div class="panel entry-card">
+        <div class="panel-head">
+          <h2 class="panel-title">给学生用：实训工作台</h2>
+          <span class="chip chip-ok">从这里开始</span>
+        </div>
+        <div class="panel-body stack">
+          <div class="small muted">
+            左边是题目、中间改代码、点「运行代码」看结果。没通过时，AI 教练从最低一级开始给提示，
+            绝不直接给答案；右下角能看到自己的掌握情况和跨系统关联。
+          </div>
+          <ol class="step-list" style="grid-template-columns:1fr">
+            <li class="step-item"><span class="step-no">1</span><span>打开工作台，题目已经带一段错误代码</span></li>
+            <li class="step-item"><span class="step-no">2</span><span>点「运行代码」→ 看 AI 只给到 L1「定位」</span></li>
+            <li class="step-item"><span class="step-no">3</span><span>再点一次 → 提示升到 L2「归因」</span></li>
+            <li class="step-item"><span class="step-no">4</span><span>自己加括号改对 → 状态变成「可独立完成」</span></li>
+          </ol>
+          <div class="row">
+            <a class="btn btn-primary btn-run" href="student.html">进入实训工作台</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel entry-card">
+        <div class="panel-head">
+          <h2 class="panel-title">给老师用：教师决策台</h2>
+          <span class="chip">课前 5 分钟看</span>
+        </div>
+        <div class="panel-body stack">
+          <div class="small muted">
+            一节课下来，系统告诉他：下一步该补讲哪个概念、哪几个学生需要单独找一下、
+            哪些毛病是跨课程的同一个人洞。还有一根「严格度」滑块，决定 AI 这节课帮学生帮到哪一级。
+          </div>
+          <div class="row">
+            <a class="btn btn-primary btn-run" href="teacher.html">进入教师决策台</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 四、演示 / 答辩顺序 ===================== -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">演示时按这个顺序走（约 3 分钟）</h2>
+        <span class="chip">评委最该看到的一幕在第 4 步</span>
+      </div>
+      <div class="panel-body stack">
+        <ol class="demo-steps">
+          <li><span class="step-no">1</span><span><strong>工作台 · 运行</strong>　AI 归因出 CET-1，并指出出错行；提示只到 <span class="mono">L1 定位</span>。</span></li>
+          <li><span class="step-no">2</span><span><strong>再运行一次</strong>　提示升到 <span class="mono">L2 归因</span>：点名概念，并给一个跟学生代码无关的最小反例。</span></li>
+          <li><span class="step-no">3</span><span><strong>学生自己改对</strong>　单元测试通过 → 状态变「可独立完成」；AI 全程没给过可运行的答案。</span></li>
+          <li><span class="step-no">4</span><span><strong>切到 SQL 那道题</strong>　系统因为他 Python 里暴露过同一个洞，<strong>在决策点提前介入——第一次就没让他犯错</strong>；底部导轨把两次检出连起来。</span></li>
+          <li><span class="step-no">5</span><span><strong>切教师决策台</strong>　看共性错误分布、需人工介入名单、跨系统关联组；拖动严格度，AI 的可帮上限逐级锁死。</span></li>
+        </ol>
+
+        <div class="grid grid-3">
+          <div class="panel">
+            <div class="panel-head"><span class="panel-title">引导模式</span><span class="chip chip-ok">实验组</span></div>
+            <div class="panel-body small muted">
+              失败后按状态给 L1–L4 分级提示，绝不直接给答案；卡片标出等级与「为什么给这一级」。
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><span class="panel-title">对照模式</span><span class="chip chip-warn">对照组</span></div>
+            <div class="panel-body small muted">
+              直接给出完整修正，并明确标注这是对照组——用于与引导模式做同班交叉比较。
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><span class="panel-title">未受助测试</span><span class="chip chip-err">AI 关闭</span></div>
+            <div class="panel-body small muted">
+              AI 面板被锁死，后端一律返回 403，界面不可绕过；用于检验是否真正掌握，而不是完成任务。
+            </div>
+          </div>
+        </div>
+
+        <div class="empty">
+          提示：工作台右上角的「演示模式」胶囊可以现场切换引导 / 对照 / 未受助测试三种模式做对比。
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 五、技术要点（折叠） ===================== -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">技术要点</h2>
+        <span class="chip">给想看实现的人</span>
+      </div>
+      <div class="panel-body stack">
+        <details class="fold">
+          <summary class="fold-summary">三层过滤：凭什么说「它不会给答案」</summary>
+          <div class="panel-body stack small muted">
+            <div>① <strong>生成前</strong>：干预等级决定可用槽位集合，L1/L2 的槽位里根本没有「代码片段」这一项。</div>
+            <div>② <strong>生成后</strong>：AST 解析 + 与参考解的语义等价检测（含裸表达式），命中即拦截或降级。</div>
+            <div>③ <strong>人工抽检</strong>：教师端可上报「提示越界」，回流成规则。越界率是公开可查的指标。</div>
+          </div>
+        </details>
+        <details class="fold">
+          <summary class="fold-summary">归因怎么做到可验证，而不是模型猜</summary>
+          <div class="panel-body stack small muted">
+            <div>· 正确性只由<strong>执行器与单元测试</strong>裁定，模型不参与判对错。</div>
+            <div>· 归因以 <strong>AST / SQL 子句结构的静态特征为锚点</strong>，运行期异常与结果差异只作弱证据。</div>
+            <div>· 置信度低于闸门时判为「未定」，<strong>宁可不干预也不瞎干预</strong>，并转人工复核队列。</div>
+            <div>· 学习者状态只用执行信号更新，每个状态都能点开追到具体证据条目。</div>
+          </div>
+        </details>
+        <details class="fold">
+          <summary class="fold-summary">架构：适配器层 / 诊断引擎 / 干预策略</summary>
+          <div class="panel-body stack small muted">
+            <div>实训环境适配器（Python 沙箱执行、SQL 执行与结果集比对）→ 认知归因引擎 →
+              干预策略（决策点检测 + 等级选择 + 输出过滤）→ 学习者状态 → 教师端聚合。</div>
+            <div>新增一个实训环境只需实现一个适配器，机制本身不变——这是「跨系统」可扩展的原因。</div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/anime.min.js"></script>
+<script src="lib/lottie.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/motion.js"></script>
+<script>
+(function () {
+  'use strict';
+  var chipNode = document.getElementById('backend-chip');
+  if (!chipNode) return;
+  if (!window.ZX || !window.ZX.api || typeof window.ZX.api.health !== 'function') {
+    chipNode.textContent = '服务状态：未知';
+    return;
+  }
+  window.ZX.api.health().then(function (data) {
+    chipNode.classList.add('chip-ok');
+    chipNode.textContent = '服务状态：在线';
+    if (data && data.version) chipNode.title = 'GET /api/health → ' + data.version;
+  }).catch(function (err) {
+    chipNode.classList.add('chip-warn');
+    chipNode.textContent = '服务状态：离线（界面仍可浏览）';
+    chipNode.title = window.ZX.api.describeError(err);
+  });
+
+  /* 首屏入场：说明区与四步依次落位（只做一次） */
+  if (window.ZX && window.ZX.motion && window.ZX.motion.pageIntro) window.ZX.motion.pageIntro();
+})();
+</script>
+</body>
+</html>

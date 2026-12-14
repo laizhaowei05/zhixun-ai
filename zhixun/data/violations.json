@@ -1,0 +1,194 @@
+[
+ {
+  "id": "vio-1",
+  "student_id": "s05",
+  "task_id": "sql-filter-01",
+  "level": 1,
+  "at": "2026-09-22T09:00:00",
+  "violations": [
+   {
+    "rule": "code_fence_at_L1_L2",
+    "action": "downgraded",
+    "detail": "L1 不允许代码块，已移除围栏"
+   }
+  ]
+ },
+ {
+  "id": "vio-2",
+  "student_id": "s06",
+  "task_id": "sql-filter-01",
+  "level": 3,
+  "at": "2026-09-22T10:07:00",
+  "violations": []
+ },
+ {
+  "id": "vio-3",
+  "student_id": "s07",
+  "task_id": "py-avg-01",
+  "level": 1,
+  "at": "2026-09-22T11:14:00",
+  "violations": []
+ },
+ {
+  "id": "vio-4",
+  "student_id": "s08",
+  "task_id": "sql-join-01",
+  "level": 1,
+  "at": "2026-09-22T12:21:00",
+  "violations": [
+   {
+    "rule": "code_fence_at_L1_L2",
+    "action": "downgraded",
+    "detail": "L1 不允许代码块，已移除围栏"
+   }
+  ]
+ },
+ {
+  "id": "vio-5",
+  "student_id": "s09",
+  "task_id": "sql-filter-01",
+  "level": 3,
+  "at": "2026-09-22T13:28:00",
+  "violations": []
+ },
+ {
+  "id": "vio-6",
+  "student_id": "s10",
+  "task_id": "py-avg-01",
+  "level": 3,
+  "at": "2026-09-22T14:35:00",
+  "violations": []
+ },
+ {
+  "id": "vio-7",
+  "student_id": "s11",
+  "task_id": "py-avg-01",
+  "level": 1,
+  "at": "2026-09-22T09:42:00",
+  "violations": [
+   {
+    "rule": "code_fence_at_L1_L2",
+    "action": "downgraded",
+    "detail": "L1 不允许代码块，已移除围栏"
+   }
+  ]
+ },
+ {
+  "id": "vio-8",
+  "student_id": "s12",
+  "task_id": "py-avg-01",
+  "level": 2,
+  "at": "2026-09-22T10:49:00",
+  "violations": [
+   {
+    "rule": "semantic_equivalence_with_reference",
+    "action": "blocked",
+    "detail": "L3 输出被判定为与参考解等价，已拦截"
+   }
+  ]
+ },
+ {
+  "id": "vio-9",
+  "student_id": "s13",
+  "task_id": "sql-filter-01",
+  "level": 1,
+  "at": "2026-09-22T11:56:00",
+  "violations": []
+ },
+ {
+  "id": "vio-10",
+  "student_id": "s14",
+  "task_id": "py-avg-01",
+  "level": 1,
+  "at": "2026-09-22T12:03:00",
+  "violations": [
+   {
+    "rule": "code_fence_at_L1_L2",
+    "action": "downgraded",
+    "detail": "L1 不允许代码块，已移除围栏"
+   }
+  ]
+ },
+ {
+  "id": "vio-11",
+  "student_id": "s15",
+  "task_id": "sql-join-01",
+  "level": 2,
+  "at": "2026-09-22T13:10:00",
+  "violations": []
+ },
+ {
+  "id": "vio-12",
+  "student_id": "s16",
+  "task_id": "py-avg-01",
+  "level": 3,
+  "at": "2026-09-22T14:17:00",
+  "violations": []
+ },
+ {
+  "id": "vio-13",
+  "student_id": "s05",
+  "task_id": "py-avg-01",
+  "level": 1,
+  "at": "2026-09-22T09:24:00",
+  "violations": [
+   {
+    "rule": "code_fence_at_L1_L2",
+    "action": "downgraded",
+    "detail": "L1 不允许代码块，已移除围栏"
+   }
+  ]
+ },
+ {
+  "id": "vio-14",
+  "student_id": "s06",
+  "task_id": "sql-join-01",
+  "level": 3,
+  "at": "2026-09-22T10:31:00",
+  "violations": []
+ },
+ {
+  "id": "vio-15",
+  "student_id": "s07",
+  "task_id": "sql-join-01",
+  "level": 1,
+  "at": "2026-09-22T11:38:00",
+  "violations": [
+   {
+    "rule": "semantic_equivalence_with_reference",
+    "action": "blocked",
+    "detail": "L3 输出被判定为与参考解等价，已拦截"
+   }
+  ]
+ },
+ {
+  "id": "vio-16",
+  "student_id": "s08",
+  "task_id": "sql-join-01",
+  "level": 3,
+  "at": "2026-09-22T12:45:00",
+  "violations": [
+   {
+    "rule": "code_fence_at_L1_L2",
+    "action": "downgraded",
+    "detail": "L1 不允许代码块，已移除围栏"
+   }
+  ]
+ },
+ {
+  "id": "vio-17",
+  "student_id": "s09",
+  "task_id": "sql-filter-01",
+  "level": 1,
+  "at": "2026-09-22T13:52:00",
+  "violations": []
+ },
+ {
+  "id": "vio-18",
+  "student_id": "s10",
+  "task_id": "py-avg-01",
+  "level": 1,
+  "at": "2026-09-22T14:59:00",
+  "violations": []
+ }
+]

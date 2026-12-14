@@ -1,0 +1,4406 @@
+{
+ "s01": {
+  "student_id": "s01",
+  "display": "S01",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-20T08:30:00",
+  "kps": {
+   "KP-PY-03": {
+    "kp_id": "KP-PY-03",
+    "name": "算术与运算符优先级",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.5,
+    "last_level": 2,
+    "fail_count": 0,
+    "evidence_count": 2,
+    "levels": [
+     1,
+     2
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-01",
+      "at": "2026-09-20T08:41:00",
+      "level": 2,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "task_title": "计算班级平均成绩（含加分）",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-PY-03",
+    "level": 2,
+    "kind": "detect",
+    "at": "2026-09-20T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 2,
+    "ok": true,
+    "detail": "第 2 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:44:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.612,
+  "resolved": {
+   "py-avg-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 2,
+   "runs": 4
+  }
+ },
+ "s02": {
+  "student_id": "s02",
+  "display": "S02",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-21T08:30:00",
+  "kps": {
+   "KP-PY-04": {
+    "kp_id": "KP-PY-04",
+    "name": "列表/序列聚合与边界",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-02",
+      "at": "2026-09-21T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "task_title": "加权平均成绩（迁移任务）",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-PY-04",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-21T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.519,
+  "resolved": {
+   "py-avg-02": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s03": {
+  "student_id": "s03",
+  "display": "S03",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-22T08:30:00",
+  "kps": {
+   "KP-SQL-03": {
+    "kp_id": "KP-SQL-03",
+    "name": "NULL 与边界条件",
+    "env": "sql",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-join-01",
+      "at": "2026-09-22T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "task_title": "统计 9 月的订单数",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-SQL-03",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-22T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-03",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-22T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.394,
+  "resolved": {
+   "sql-join-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s04": {
+  "student_id": "s04",
+  "display": "S04",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-20T08:30:00",
+  "kps": {
+   "KP-PY-03": {
+    "kp_id": "KP-PY-03",
+    "name": "算术与运算符优先级",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.5,
+    "last_level": 2,
+    "fail_count": 0,
+    "evidence_count": 2,
+    "levels": [
+     1,
+     2
+    ]
+   },
+   "KP-SQL-01": {
+    "kp_id": "KP-SQL-01",
+    "name": "WHERE 多条件与运算优先级",
+    "env": "sql",
+    "coverage": "可独立完成",
+    "dependency": 0.0,
+    "last_level": 0,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     0
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "python",
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-01",
+      "at": "2026-09-20T08:41:00",
+      "level": 2,
+      "kind": "detect"
+     },
+     {
+      "env": "sql",
+      "task_id": "sql-filter-01",
+      "at": "2026-09-20T09:06:00",
+      "level": 0,
+      "kind": "prevent"
+     }
+    ],
+    "linked": true
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "task_title": "计算班级平均成绩（含加分）",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-PY-03",
+    "level": 2,
+    "kind": "detect",
+    "at": "2026-09-20T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   },
+   {
+    "id": "e2",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "task_title": "筛选需要优先处理的订单",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-SQL-01",
+    "level": 0,
+    "kind": "prevent",
+    "at": "2026-09-20T09:06:00",
+    "note": "跨系统预防性干预：该缺陷已在另一实训环境被检出",
+    "confidence": 0.8,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 2,
+    "ok": true,
+    "detail": "第 2 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:44:00"
+   },
+   {
+    "id": "v3",
+    "kp_id": "KP-SQL-01",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "level": 0,
+    "ok": true,
+    "detail": "进入决策点后未获得任何提示，一次通过（预防性干预生效）",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T09:06:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.616,
+  "resolved": {
+   "py-avg-01": true,
+   "sql-filter-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 2,
+   "runs": 4
+  }
+ },
+ "s05": {
+  "student_id": "s05",
+  "display": "S05",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-21T08:30:00",
+  "kps": {
+   "KP-SQL-01": {
+    "kp_id": "KP-SQL-01",
+    "name": "WHERE 多条件与运算优先级",
+    "env": "sql",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   },
+   "KP-PY-03": {
+    "kp_id": "KP-PY-03",
+    "name": "算术与运算符优先级",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 0.0,
+    "last_level": 0,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     0
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "sql",
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-filter-01",
+      "at": "2026-09-21T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     },
+     {
+      "env": "python",
+      "task_id": "py-avg-01",
+      "at": "2026-09-21T09:06:00",
+      "level": 0,
+      "kind": "prevent"
+     }
+    ],
+    "linked": true
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "task_title": "筛选需要优先处理的订单",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-SQL-01",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-21T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   },
+   {
+    "id": "e2",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "task_title": "计算班级平均成绩（含加分）",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-PY-03",
+    "level": 0,
+    "kind": "prevent",
+    "at": "2026-09-21T09:06:00",
+    "note": "跨系统预防性干预：该缺陷已在另一实训环境被检出",
+    "confidence": 0.8,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-01",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 0,
+    "ok": true,
+    "detail": "进入决策点后未获得任何提示，一次通过（预防性干预生效）",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T09:06:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.253,
+  "resolved": {
+   "sql-filter-01": true,
+   "py-avg-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s06": {
+  "student_id": "s06",
+  "display": "S06",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-22T08:30:00",
+  "kps": {
+   "KP-PY-03": {
+    "kp_id": "KP-PY-03",
+    "name": "算术与运算符优先级",
+    "env": "python",
+    "coverage": "需引导完成",
+    "dependency": 2.5,
+    "last_level": 4,
+    "fail_count": 4,
+    "evidence_count": 4,
+    "levels": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-01",
+      "at": "2026-09-22T08:41:00",
+      "level": 4,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "task_title": "计算班级平均成绩（含加分）",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-PY-03",
+    "level": 4,
+    "kind": "detect",
+    "at": "2026-09-22T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": false
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-22T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 2,
+    "ok": false,
+    "detail": "第 2 次尝试：L2 归因后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-22T08:44:00"
+   },
+   {
+    "id": "v3",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 3,
+    "ok": false,
+    "detail": "第 3 次尝试：L3 半成品骨架后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-22T08:47:00"
+   },
+   {
+    "id": "v4",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 4,
+    "ok": false,
+    "detail": "第 4 次尝试：仍存在概念混淆，已标记需人工介入",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-22T08:50:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.28,
+  "resolved": {
+   "py-avg-01": false
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 4,
+   "runs": 6
+  }
+ },
+ "s07": {
+  "student_id": "s07",
+  "display": "S07",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-20T08:30:00",
+  "kps": {
+   "KP-SQL-01": {
+    "kp_id": "KP-SQL-01",
+    "name": "WHERE 多条件与运算优先级",
+    "env": "sql",
+    "coverage": "需引导完成",
+    "dependency": 2.25,
+    "last_level": 3,
+    "fail_count": 3,
+    "evidence_count": 4,
+    "levels": [
+     1,
+     2,
+     3,
+     3
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-filter-01",
+      "at": "2026-09-20T08:41:00",
+      "level": 3,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "task_title": "筛选需要优先处理的订单",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-SQL-01",
+    "level": 3,
+    "kind": "detect",
+    "at": "2026-09-20T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": false
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-01",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-20T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-SQL-01",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "level": 2,
+    "ok": false,
+    "detail": "第 2 次尝试：L2 归因后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-20T08:44:00"
+   },
+   {
+    "id": "v3",
+    "kp_id": "KP-SQL-01",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "level": 3,
+    "ok": false,
+    "detail": "第 3 次尝试：L3 半成品骨架后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-20T08:47:00"
+   },
+   {
+    "id": "v4",
+    "kp_id": "KP-SQL-01",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "level": 3,
+    "ok": false,
+    "detail": "第 4 次尝试：仍存在概念混淆，已标记需人工介入",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-20T08:50:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.508,
+  "resolved": {
+   "sql-filter-01": false
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 4,
+   "runs": 6
+  }
+ },
+ "s08": {
+  "student_id": "s08",
+  "display": "S08",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-21T08:30:00",
+  "kps": {
+   "KP-PY-04": {
+    "kp_id": "KP-PY-04",
+    "name": "列表/序列聚合与边界",
+    "env": "python",
+    "coverage": "需引导完成",
+    "dependency": 2.25,
+    "last_level": 3,
+    "fail_count": 3,
+    "evidence_count": 4,
+    "levels": [
+     1,
+     2,
+     3,
+     3
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-02",
+      "at": "2026-09-21T08:41:00",
+      "level": 3,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "task_title": "加权平均成绩（迁移任务）",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-PY-04",
+    "level": 3,
+    "kind": "detect",
+    "at": "2026-09-21T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": false
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-21T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 2,
+    "ok": false,
+    "detail": "第 2 次尝试：L2 归因后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-21T08:44:00"
+   },
+   {
+    "id": "v3",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 3,
+    "ok": false,
+    "detail": "第 3 次尝试：L3 半成品骨架后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-21T08:47:00"
+   },
+   {
+    "id": "v4",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 3,
+    "ok": false,
+    "detail": "第 4 次尝试：仍存在概念混淆，已标记需人工介入",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-21T08:50:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.458,
+  "resolved": {
+   "py-avg-02": false
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 4,
+   "runs": 6
+  }
+ },
+ "s09": {
+  "student_id": "s09",
+  "display": "S09",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-22T08:30:00",
+  "kps": {
+   "KP-SQL-02": {
+    "kp_id": "KP-SQL-02",
+    "name": "多表连接与计数基数",
+    "env": "sql",
+    "coverage": "需引导完成",
+    "dependency": 2.5,
+    "last_level": 4,
+    "fail_count": 4,
+    "evidence_count": 4,
+    "levels": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "cets": {
+   "CET-5": {
+    "cet": "CET-5",
+    "name": "数据形状与维度误解",
+    "envs": [
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-join-01",
+      "at": "2026-09-22T08:41:00",
+      "level": 4,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "task_title": "统计 9 月的订单数",
+    "cet": "CET-5",
+    "cet_name": "数据形状与维度误解",
+    "kp_id": "KP-SQL-02",
+    "level": 4,
+    "kind": "detect",
+    "at": "2026-09-22T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": false
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-22T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 2,
+    "ok": false,
+    "detail": "第 2 次尝试：L2 归因后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-22T08:44:00"
+   },
+   {
+    "id": "v3",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 3,
+    "ok": false,
+    "detail": "第 3 次尝试：L3 半成品骨架后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-22T08:47:00"
+   },
+   {
+    "id": "v4",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 4,
+    "ok": false,
+    "detail": "第 4 次尝试：仍存在概念混淆，已标记需人工介入",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-22T08:50:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.276,
+  "resolved": {
+   "sql-join-01": false
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 4,
+   "runs": 6
+  }
+ },
+ "s10": {
+  "student_id": "s10",
+  "display": "S10",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-20T08:30:00",
+  "kps": {
+   "KP-SQL-02": {
+    "kp_id": "KP-SQL-02",
+    "name": "多表连接与计数基数",
+    "env": "sql",
+    "coverage": "需引导完成",
+    "dependency": 2.5,
+    "last_level": 4,
+    "fail_count": 4,
+    "evidence_count": 4,
+    "levels": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "cets": {
+   "CET-5": {
+    "cet": "CET-5",
+    "name": "数据形状与维度误解",
+    "envs": [
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-join-01",
+      "at": "2026-09-20T08:41:00",
+      "level": 4,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "task_title": "统计 9 月的订单数",
+    "cet": "CET-5",
+    "cet_name": "数据形状与维度误解",
+    "kp_id": "KP-SQL-02",
+    "level": 4,
+    "kind": "detect",
+    "at": "2026-09-20T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": false
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-20T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 2,
+    "ok": false,
+    "detail": "第 2 次尝试：L2 归因后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-20T08:44:00"
+   },
+   {
+    "id": "v3",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 3,
+    "ok": false,
+    "detail": "第 3 次尝试：L3 半成品骨架后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-20T08:47:00"
+   },
+   {
+    "id": "v4",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 4,
+    "ok": false,
+    "detail": "第 4 次尝试：仍存在概念混淆，已标记需人工介入",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-20T08:50:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.543,
+  "resolved": {
+   "sql-join-01": false
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 4,
+   "runs": 6
+  }
+ },
+ "s11": {
+  "student_id": "s11",
+  "display": "S11",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-21T08:30:00",
+  "kps": {
+   "KP-PY-03": {
+    "kp_id": "KP-PY-03",
+    "name": "算术与运算符优先级",
+    "env": "python",
+    "coverage": "需引导完成",
+    "dependency": 2.5,
+    "last_level": 4,
+    "fail_count": 4,
+    "evidence_count": 4,
+    "levels": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-01",
+      "at": "2026-09-21T08:41:00",
+      "level": 4,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "task_title": "计算班级平均成绩（含加分）",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-PY-03",
+    "level": 4,
+    "kind": "detect",
+    "at": "2026-09-21T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": false
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-21T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 2,
+    "ok": false,
+    "detail": "第 2 次尝试：L2 归因后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-21T08:44:00"
+   },
+   {
+    "id": "v3",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 3,
+    "ok": false,
+    "detail": "第 3 次尝试：L3 半成品骨架后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-21T08:47:00"
+   },
+   {
+    "id": "v4",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 4,
+    "ok": false,
+    "detail": "第 4 次尝试：仍存在概念混淆，已标记需人工介入",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-21T08:50:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.492,
+  "resolved": {
+   "py-avg-01": false
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 4,
+   "runs": 6
+  }
+ },
+ "s12": {
+  "student_id": "s12",
+  "display": "S12",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-22T08:30:00",
+  "kps": {
+   "KP-SQL-02": {
+    "kp_id": "KP-SQL-02",
+    "name": "多表连接与计数基数",
+    "env": "sql",
+    "coverage": "需引导完成",
+    "dependency": 2.5,
+    "last_level": 4,
+    "fail_count": 4,
+    "evidence_count": 4,
+    "levels": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "cets": {
+   "CET-5": {
+    "cet": "CET-5",
+    "name": "数据形状与维度误解",
+    "envs": [
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-join-01",
+      "at": "2026-09-22T08:41:00",
+      "level": 4,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "task_title": "统计 9 月的订单数",
+    "cet": "CET-5",
+    "cet_name": "数据形状与维度误解",
+    "kp_id": "KP-SQL-02",
+    "level": 4,
+    "kind": "detect",
+    "at": "2026-09-22T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": false
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-22T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 2,
+    "ok": false,
+    "detail": "第 2 次尝试：L2 归因后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-22T08:44:00"
+   },
+   {
+    "id": "v3",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 3,
+    "ok": false,
+    "detail": "第 3 次尝试：L3 半成品骨架后重新提交",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-22T08:47:00"
+   },
+   {
+    "id": "v4",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 4,
+    "ok": false,
+    "detail": "第 4 次尝试：仍存在概念混淆，已标记需人工介入",
+    "coverage_after": "需引导完成",
+    "at": "2026-09-22T08:50:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.518,
+  "resolved": {
+   "sql-join-01": false
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 4,
+   "runs": 6
+  }
+ },
+ "s13": {
+  "student_id": "s13",
+  "display": "S13",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-21T08:30:00",
+  "kps": {
+   "KP-SQL-01": {
+    "kp_id": "KP-SQL-01",
+    "name": "WHERE 多条件与运算优先级",
+    "env": "sql",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-filter-01",
+      "at": "2026-09-21T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "task_title": "筛选需要优先处理的订单",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-SQL-01",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-21T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-01",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.869,
+  "resolved": {
+   "sql-filter-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s14": {
+  "student_id": "s14",
+  "display": "S14",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-22T08:30:00",
+  "kps": {
+   "KP-SQL-01": {
+    "kp_id": "KP-SQL-01",
+    "name": "WHERE 多条件与运算优先级",
+    "env": "sql",
+    "coverage": "可独立完成",
+    "dependency": 1.5,
+    "last_level": 2,
+    "fail_count": 0,
+    "evidence_count": 2,
+    "levels": [
+     1,
+     2
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-filter-01",
+      "at": "2026-09-22T08:41:00",
+      "level": 2,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "task_title": "筛选需要优先处理的订单",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-SQL-01",
+    "level": 2,
+    "kind": "detect",
+    "at": "2026-09-22T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-01",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-22T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-SQL-01",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "level": 2,
+    "ok": true,
+    "detail": "第 2 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-22T08:44:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.778,
+  "resolved": {
+   "sql-filter-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 2,
+   "runs": 4
+  }
+ },
+ "s15": {
+  "student_id": "s15",
+  "display": "S15",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-20T08:30:00",
+  "kps": {
+   "KP-SQL-01": {
+    "kp_id": "KP-SQL-01",
+    "name": "WHERE 多条件与运算优先级",
+    "env": "sql",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-filter-01",
+      "at": "2026-09-20T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "task_title": "筛选需要优先处理的订单",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-SQL-01",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-20T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-01",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.683,
+  "resolved": {
+   "sql-filter-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s16": {
+  "student_id": "s16",
+  "display": "S16",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-21T08:30:00",
+  "kps": {
+   "KP-SQL-01": {
+    "kp_id": "KP-SQL-01",
+    "name": "WHERE 多条件与运算优先级",
+    "env": "sql",
+    "coverage": "可独立完成",
+    "dependency": 1.5,
+    "last_level": 2,
+    "fail_count": 0,
+    "evidence_count": 2,
+    "levels": [
+     1,
+     2
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-filter-01",
+      "at": "2026-09-21T08:41:00",
+      "level": 2,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "task_title": "筛选需要优先处理的订单",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-SQL-01",
+    "level": 2,
+    "kind": "detect",
+    "at": "2026-09-21T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-01",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-SQL-01",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "level": 2,
+    "ok": true,
+    "detail": "第 2 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:44:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.519,
+  "resolved": {
+   "sql-filter-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 2,
+   "runs": 4
+  }
+ },
+ "s17": {
+  "student_id": "s17",
+  "display": "S17",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-22T08:30:00",
+  "kps": {
+   "KP-SQL-01": {
+    "kp_id": "KP-SQL-01",
+    "name": "WHERE 多条件与运算优先级",
+    "env": "sql",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-filter-01",
+      "at": "2026-09-22T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "task_title": "筛选需要优先处理的订单",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-SQL-01",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-22T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-01",
+    "env": "sql",
+    "task_id": "sql-filter-01",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-22T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.874,
+  "resolved": {
+   "sql-filter-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s18": {
+  "student_id": "s18",
+  "display": "S18",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-20T08:30:00",
+  "kps": {
+   "KP-PY-03": {
+    "kp_id": "KP-PY-03",
+    "name": "算术与运算符优先级",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-01",
+      "at": "2026-09-20T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "task_title": "计算班级平均成绩（含加分）",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-PY-03",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-20T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.687,
+  "resolved": {
+   "py-avg-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s19": {
+  "student_id": "s19",
+  "display": "S19",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-21T08:30:00",
+  "kps": {
+   "KP-PY-03": {
+    "kp_id": "KP-PY-03",
+    "name": "算术与运算符优先级",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.5,
+    "last_level": 2,
+    "fail_count": 0,
+    "evidence_count": 2,
+    "levels": [
+     1,
+     2
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-01",
+      "at": "2026-09-21T08:41:00",
+      "level": 2,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "task_title": "计算班级平均成绩（含加分）",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-PY-03",
+    "level": 2,
+    "kind": "detect",
+    "at": "2026-09-21T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 2,
+    "ok": true,
+    "detail": "第 2 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:44:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.459,
+  "resolved": {
+   "py-avg-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 2,
+   "runs": 4
+  }
+ },
+ "s20": {
+  "student_id": "s20",
+  "display": "S20",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-22T08:30:00",
+  "kps": {
+   "KP-PY-03": {
+    "kp_id": "KP-PY-03",
+    "name": "算术与运算符优先级",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.5,
+    "last_level": 2,
+    "fail_count": 0,
+    "evidence_count": 2,
+    "levels": [
+     1,
+     2
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-01",
+      "at": "2026-09-22T08:41:00",
+      "level": 2,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "task_title": "计算班级平均成绩（含加分）",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-PY-03",
+    "level": 2,
+    "kind": "detect",
+    "at": "2026-09-22T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-22T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 2,
+    "ok": true,
+    "detail": "第 2 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-22T08:44:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.768,
+  "resolved": {
+   "py-avg-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 2,
+   "runs": 4
+  }
+ },
+ "s21": {
+  "student_id": "s21",
+  "display": "S21",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-20T08:30:00",
+  "kps": {
+   "KP-SQL-02": {
+    "kp_id": "KP-SQL-02",
+    "name": "多表连接与计数基数",
+    "env": "sql",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-5": {
+    "cet": "CET-5",
+    "name": "数据形状与维度误解",
+    "envs": [
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-join-01",
+      "at": "2026-09-20T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "task_title": "统计 9 月的订单数",
+    "cet": "CET-5",
+    "cet_name": "数据形状与维度误解",
+    "kp_id": "KP-SQL-02",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-20T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.513,
+  "resolved": {
+   "sql-join-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s22": {
+  "student_id": "s22",
+  "display": "S22",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-21T08:30:00",
+  "kps": {
+   "KP-SQL-02": {
+    "kp_id": "KP-SQL-02",
+    "name": "多表连接与计数基数",
+    "env": "sql",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-5": {
+    "cet": "CET-5",
+    "name": "数据形状与维度误解",
+    "envs": [
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-join-01",
+      "at": "2026-09-21T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "task_title": "统计 9 月的订单数",
+    "cet": "CET-5",
+    "cet_name": "数据形状与维度误解",
+    "kp_id": "KP-SQL-02",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-21T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.495,
+  "resolved": {
+   "sql-join-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s23": {
+  "student_id": "s23",
+  "display": "S23",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-22T08:30:00",
+  "kps": {
+   "KP-SQL-02": {
+    "kp_id": "KP-SQL-02",
+    "name": "多表连接与计数基数",
+    "env": "sql",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-5": {
+    "cet": "CET-5",
+    "name": "数据形状与维度误解",
+    "envs": [
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-join-01",
+      "at": "2026-09-22T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "task_title": "统计 9 月的订单数",
+    "cet": "CET-5",
+    "cet_name": "数据形状与维度误解",
+    "kp_id": "KP-SQL-02",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-22T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-22T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.916,
+  "resolved": {
+   "sql-join-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s24": {
+  "student_id": "s24",
+  "display": "S24",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-20T08:30:00",
+  "kps": {
+   "KP-SQL-02": {
+    "kp_id": "KP-SQL-02",
+    "name": "多表连接与计数基数",
+    "env": "sql",
+    "coverage": "可独立完成",
+    "dependency": 1.5,
+    "last_level": 2,
+    "fail_count": 0,
+    "evidence_count": 2,
+    "levels": [
+     1,
+     2
+    ]
+   }
+  },
+  "cets": {
+   "CET-5": {
+    "cet": "CET-5",
+    "name": "数据形状与维度误解",
+    "envs": [
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-join-01",
+      "at": "2026-09-20T08:41:00",
+      "level": 2,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "task_title": "统计 9 月的订单数",
+    "cet": "CET-5",
+    "cet_name": "数据形状与维度误解",
+    "kp_id": "KP-SQL-02",
+    "level": 2,
+    "kind": "detect",
+    "at": "2026-09-20T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 2,
+    "ok": true,
+    "detail": "第 2 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:44:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.923,
+  "resolved": {
+   "sql-join-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 2,
+   "runs": 4
+  }
+ },
+ "s25": {
+  "student_id": "s25",
+  "display": "S25",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-21T08:30:00",
+  "kps": {
+   "KP-SQL-02": {
+    "kp_id": "KP-SQL-02",
+    "name": "多表连接与计数基数",
+    "env": "sql",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-5": {
+    "cet": "CET-5",
+    "name": "数据形状与维度误解",
+    "envs": [
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-join-01",
+      "at": "2026-09-21T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "task_title": "统计 9 月的订单数",
+    "cet": "CET-5",
+    "cet_name": "数据形状与维度误解",
+    "kp_id": "KP-SQL-02",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-21T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.456,
+  "resolved": {
+   "sql-join-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s26": {
+  "student_id": "s26",
+  "display": "S26",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-22T08:30:00",
+  "kps": {
+   "KP-SQL-02": {
+    "kp_id": "KP-SQL-02",
+    "name": "多表连接与计数基数",
+    "env": "sql",
+    "coverage": "可独立完成",
+    "dependency": 1.5,
+    "last_level": 2,
+    "fail_count": 0,
+    "evidence_count": 2,
+    "levels": [
+     1,
+     2
+    ]
+   }
+  },
+  "cets": {
+   "CET-5": {
+    "cet": "CET-5",
+    "name": "数据形状与维度误解",
+    "envs": [
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-join-01",
+      "at": "2026-09-22T08:41:00",
+      "level": 2,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "task_title": "统计 9 月的订单数",
+    "cet": "CET-5",
+    "cet_name": "数据形状与维度误解",
+    "kp_id": "KP-SQL-02",
+    "level": 2,
+    "kind": "detect",
+    "at": "2026-09-22T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-22T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-SQL-02",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 2,
+    "ok": true,
+    "detail": "第 2 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-22T08:44:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.748,
+  "resolved": {
+   "sql-join-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 2,
+   "runs": 4
+  }
+ },
+ "s27": {
+  "student_id": "s27",
+  "display": "S27",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-20T08:30:00",
+  "kps": {
+   "KP-PY-03": {
+    "kp_id": "KP-PY-03",
+    "name": "算术与运算符优先级",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-01",
+      "at": "2026-09-20T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "task_title": "计算班级平均成绩（含加分）",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-PY-03",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-20T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.907,
+  "resolved": {
+   "py-avg-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s28": {
+  "student_id": "s28",
+  "display": "S28",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-21T08:30:00",
+  "kps": {
+   "KP-PY-03": {
+    "kp_id": "KP-PY-03",
+    "name": "算术与运算符优先级",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-01",
+      "at": "2026-09-21T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "task_title": "计算班级平均成绩（含加分）",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-PY-03",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-21T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.435,
+  "resolved": {
+   "py-avg-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s29": {
+  "student_id": "s29",
+  "display": "S29",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-22T08:30:00",
+  "kps": {
+   "KP-PY-03": {
+    "kp_id": "KP-PY-03",
+    "name": "算术与运算符优先级",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.5,
+    "last_level": 2,
+    "fail_count": 0,
+    "evidence_count": 2,
+    "levels": [
+     1,
+     2
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-01",
+      "at": "2026-09-22T08:41:00",
+      "level": 2,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "task_title": "计算班级平均成绩（含加分）",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-PY-03",
+    "level": 2,
+    "kind": "detect",
+    "at": "2026-09-22T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-22T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 2,
+    "ok": true,
+    "detail": "第 2 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-22T08:44:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.465,
+  "resolved": {
+   "py-avg-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 2,
+   "runs": 4
+  }
+ },
+ "s30": {
+  "student_id": "s30",
+  "display": "S30",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-20T08:30:00",
+  "kps": {
+   "KP-PY-03": {
+    "kp_id": "KP-PY-03",
+    "name": "算术与运算符优先级",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.5,
+    "last_level": 2,
+    "fail_count": 0,
+    "evidence_count": 2,
+    "levels": [
+     1,
+     2
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-01",
+      "at": "2026-09-20T08:41:00",
+      "level": 2,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "task_title": "计算班级平均成绩（含加分）",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-PY-03",
+    "level": 2,
+    "kind": "detect",
+    "at": "2026-09-20T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 2,
+    "ok": true,
+    "detail": "第 2 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:44:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.571,
+  "resolved": {
+   "py-avg-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 2,
+   "runs": 4
+  }
+ },
+ "s31": {
+  "student_id": "s31",
+  "display": "S31",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-21T08:30:00",
+  "kps": {
+   "KP-PY-03": {
+    "kp_id": "KP-PY-03",
+    "name": "算术与运算符优先级",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-1": {
+    "cet": "CET-1",
+    "name": "执行顺序与优先级误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-01",
+      "at": "2026-09-21T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "task_title": "计算班级平均成绩（含加分）",
+    "cet": "CET-1",
+    "cet_name": "执行顺序与优先级误解",
+    "kp_id": "KP-PY-03",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-21T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-03",
+    "env": "python",
+    "task_id": "py-avg-01",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.513,
+  "resolved": {
+   "py-avg-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s32": {
+  "student_id": "s32",
+  "display": "S32",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-22T08:30:00",
+  "kps": {
+   "KP-PY-04": {
+    "kp_id": "KP-PY-04",
+    "name": "列表/序列聚合与边界",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-02",
+      "at": "2026-09-22T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "task_title": "加权平均成绩（迁移任务）",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-PY-04",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-22T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-22T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.438,
+  "resolved": {
+   "py-avg-02": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s33": {
+  "student_id": "s33",
+  "display": "S33",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-20T08:30:00",
+  "kps": {
+   "KP-PY-04": {
+    "kp_id": "KP-PY-04",
+    "name": "列表/序列聚合与边界",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-02",
+      "at": "2026-09-20T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "task_title": "加权平均成绩（迁移任务）",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-PY-04",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-20T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.572,
+  "resolved": {
+   "py-avg-02": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s34": {
+  "student_id": "s34",
+  "display": "S34",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-21T08:30:00",
+  "kps": {
+   "KP-PY-04": {
+    "kp_id": "KP-PY-04",
+    "name": "列表/序列聚合与边界",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.5,
+    "last_level": 2,
+    "fail_count": 0,
+    "evidence_count": 2,
+    "levels": [
+     1,
+     2
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-02",
+      "at": "2026-09-21T08:41:00",
+      "level": 2,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "task_title": "加权平均成绩（迁移任务）",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-PY-04",
+    "level": 2,
+    "kind": "detect",
+    "at": "2026-09-21T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 2,
+    "ok": true,
+    "detail": "第 2 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:44:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.75,
+  "resolved": {
+   "py-avg-02": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 2,
+   "runs": 4
+  }
+ },
+ "s35": {
+  "student_id": "s35",
+  "display": "S35",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-22T08:30:00",
+  "kps": {
+   "KP-PY-04": {
+    "kp_id": "KP-PY-04",
+    "name": "列表/序列聚合与边界",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-02",
+      "at": "2026-09-22T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "task_title": "加权平均成绩（迁移任务）",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-PY-04",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-22T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-22T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.41,
+  "resolved": {
+   "py-avg-02": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s36": {
+  "student_id": "s36",
+  "display": "S36",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-20T08:30:00",
+  "kps": {
+   "KP-PY-04": {
+    "kp_id": "KP-PY-04",
+    "name": "列表/序列聚合与边界",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.5,
+    "last_level": 2,
+    "fail_count": 0,
+    "evidence_count": 2,
+    "levels": [
+     1,
+     2
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-02",
+      "at": "2026-09-20T08:41:00",
+      "level": 2,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "task_title": "加权平均成绩（迁移任务）",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-PY-04",
+    "level": 2,
+    "kind": "detect",
+    "at": "2026-09-20T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 2,
+    "ok": true,
+    "detail": "第 2 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:44:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.486,
+  "resolved": {
+   "py-avg-02": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 2,
+   "runs": 4
+  }
+ },
+ "s37": {
+  "student_id": "s37",
+  "display": "S37",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-21T08:30:00",
+  "kps": {
+   "KP-PY-04": {
+    "kp_id": "KP-PY-04",
+    "name": "列表/序列聚合与边界",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-02",
+      "at": "2026-09-21T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "task_title": "加权平均成绩（迁移任务）",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-PY-04",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-21T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.731,
+  "resolved": {
+   "py-avg-02": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s38": {
+  "student_id": "s38",
+  "display": "S38",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-22T08:30:00",
+  "kps": {
+   "KP-PY-04": {
+    "kp_id": "KP-PY-04",
+    "name": "列表/序列聚合与边界",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-02",
+      "at": "2026-09-22T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "task_title": "加权平均成绩（迁移任务）",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-PY-04",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-22T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-22T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.694,
+  "resolved": {
+   "py-avg-02": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s39": {
+  "student_id": "s39",
+  "display": "S39",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-20T08:30:00",
+  "kps": {
+   "KP-PY-04": {
+    "kp_id": "KP-PY-04",
+    "name": "列表/序列聚合与边界",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.5,
+    "last_level": 2,
+    "fail_count": 0,
+    "evidence_count": 2,
+    "levels": [
+     1,
+     2
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-02",
+      "at": "2026-09-20T08:41:00",
+      "level": 2,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "task_title": "加权平均成绩（迁移任务）",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-PY-04",
+    "level": 2,
+    "kind": "detect",
+    "at": "2026-09-20T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 2,
+    "ok": true,
+    "detail": "第 2 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:44:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.941,
+  "resolved": {
+   "py-avg-02": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 2,
+   "runs": 4
+  }
+ },
+ "s40": {
+  "student_id": "s40",
+  "display": "S40",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-21T08:30:00",
+  "kps": {
+   "KP-PY-04": {
+    "kp_id": "KP-PY-04",
+    "name": "列表/序列聚合与边界",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.5,
+    "last_level": 2,
+    "fail_count": 0,
+    "evidence_count": 2,
+    "levels": [
+     1,
+     2
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-02",
+      "at": "2026-09-21T08:41:00",
+      "level": 2,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "task_title": "加权平均成绩（迁移任务）",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-PY-04",
+    "level": 2,
+    "kind": "detect",
+    "at": "2026-09-21T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 2,
+    "ok": true,
+    "detail": "第 2 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:44:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.499,
+  "resolved": {
+   "py-avg-02": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 2,
+   "runs": 4
+  }
+ },
+ "s41": {
+  "student_id": "s41",
+  "display": "S41",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-22T08:30:00",
+  "kps": {
+   "KP-PY-04": {
+    "kp_id": "KP-PY-04",
+    "name": "列表/序列聚合与边界",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-02",
+      "at": "2026-09-22T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "task_title": "加权平均成绩（迁移任务）",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-PY-04",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-22T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-22T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.879,
+  "resolved": {
+   "py-avg-02": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s42": {
+  "student_id": "s42",
+  "display": "S42",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-20T08:30:00",
+  "kps": {
+   "KP-SQL-03": {
+    "kp_id": "KP-SQL-03",
+    "name": "NULL 与边界条件",
+    "env": "sql",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "sql"
+    ],
+    "detections": [
+     {
+      "env": "sql",
+      "task_id": "sql-join-01",
+      "at": "2026-09-20T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "task_title": "统计 9 月的订单数",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-SQL-03",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-20T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-SQL-03",
+    "env": "sql",
+    "task_id": "sql-join-01",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.433,
+  "resolved": {
+   "sql-join-01": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s43": {
+  "student_id": "s43",
+  "display": "S43",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-21T08:30:00",
+  "kps": {
+   "KP-PY-04": {
+    "kp_id": "KP-PY-04",
+    "name": "列表/序列聚合与边界",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-02",
+      "at": "2026-09-21T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "task_title": "加权平均成绩（迁移任务）",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-PY-04",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-21T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.845,
+  "resolved": {
+   "py-avg-02": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s44": {
+  "student_id": "s44",
+  "display": "S44",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-22T08:30:00",
+  "kps": {
+   "KP-PY-04": {
+    "kp_id": "KP-PY-04",
+    "name": "列表/序列聚合与边界",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.5,
+    "last_level": 2,
+    "fail_count": 0,
+    "evidence_count": 2,
+    "levels": [
+     1,
+     2
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-02",
+      "at": "2026-09-22T08:41:00",
+      "level": 2,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "task_title": "加权平均成绩（迁移任务）",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-PY-04",
+    "level": 2,
+    "kind": "detect",
+    "at": "2026-09-22T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-22T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 2,
+    "ok": true,
+    "detail": "第 2 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-22T08:44:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.479,
+  "resolved": {
+   "py-avg-02": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 2,
+   "runs": 4
+  }
+ },
+ "s45": {
+  "student_id": "s45",
+  "display": "S45",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-20T08:30:00",
+  "kps": {
+   "KP-PY-04": {
+    "kp_id": "KP-PY-04",
+    "name": "列表/序列聚合与边界",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.0,
+    "last_level": 1,
+    "fail_count": 0,
+    "evidence_count": 1,
+    "levels": [
+     1
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-02",
+      "at": "2026-09-20T08:41:00",
+      "level": 1,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "task_title": "加权平均成绩（迁移任务）",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-PY-04",
+    "level": 1,
+    "kind": "detect",
+    "at": "2026-09-20T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 1,
+    "ok": true,
+    "detail": "第 1 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-20T08:41:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.507,
+  "resolved": {
+   "py-avg-02": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 1,
+   "runs": 3
+  }
+ },
+ "s46": {
+  "student_id": "s46",
+  "display": "S46",
+  "mode": "guided",
+  "strictness": 0.3,
+  "created_at": "2026-09-21T08:30:00",
+  "kps": {
+   "KP-PY-04": {
+    "kp_id": "KP-PY-04",
+    "name": "列表/序列聚合与边界",
+    "env": "python",
+    "coverage": "可独立完成",
+    "dependency": 1.5,
+    "last_level": 2,
+    "fail_count": 0,
+    "evidence_count": 2,
+    "levels": [
+     1,
+     2
+    ]
+   }
+  },
+  "cets": {
+   "CET-4": {
+    "cet": "CET-4",
+    "name": "索引、边界与序关系误解",
+    "envs": [
+     "python"
+    ],
+    "detections": [
+     {
+      "env": "python",
+      "task_id": "py-avg-02",
+      "at": "2026-09-21T08:41:00",
+      "level": 2,
+      "kind": "detect"
+     }
+    ],
+    "linked": false
+   }
+  },
+  "events": [
+   {
+    "id": "e1",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "task_title": "加权平均成绩（迁移任务）",
+    "cet": "CET-4",
+    "cet_name": "索引、边界与序关系误解",
+    "kp_id": "KP-PY-04",
+    "level": 2,
+    "kind": "detect",
+    "at": "2026-09-21T08:41:00",
+    "note": "执行信号与静态特征一致",
+    "confidence": 0.86,
+    "resolved": true
+   }
+  ],
+  "evidence": [
+   {
+    "id": "v1",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 1,
+    "ok": false,
+    "detail": "第 1 次尝试：L1 定位后重新提交",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:41:00"
+   },
+   {
+    "id": "v2",
+    "kp_id": "KP-PY-04",
+    "env": "python",
+    "task_id": "py-avg-02",
+    "level": 2,
+    "ok": true,
+    "detail": "第 2 次尝试：未使用 L3+ 提示，独立修正后单元测试通过",
+    "coverage_after": "可独立完成",
+    "at": "2026-09-21T08:44:00"
+   }
+  ],
+  "task_fails": {},
+  "budget": 0.797,
+  "resolved": {
+   "py-avg-02": true
+  },
+  "gate": {
+   "pending": [],
+   "results": {}
+  },
+  "counters": {
+   "interventions": 2,
+   "runs": 4
+  }
+ }
+}

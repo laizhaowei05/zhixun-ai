@@ -1,0 +1,1261 @@
+/* ==========================================================================
+   「智训」· components.css — 三个视觉身份特征 + 页面专属组件
+   --------------------------------------------------------------------------
+   设计意图
+   本文件承担全站最不可替代的三处视觉符号，全部围绕"可验证的认知诊断"这一命题：
+   1) 干预阶梯 .ladder —— 竖向 5 级（L0–L4）。当前级用"左侧发光竖条 + 环形脉冲 +
+      局部温度晕"制造信号感；被严格度收紧锁死的级别用"斜纹遮罩 + 左侧封条纹 +
+      几何锁形（环+体，非 emoji）+ 降饱和"制造物理闭合感，像被焊死的档位。
+   2) 跨系统导轨 .rail —— 横向轴 + 事件竖线 + 同源连线。事件节点是落在轴上的 45°
+      菱形，环境色（--py / --sql）直接驱动竖线与节点；.rail-link 是一根
+      py→accent→sql 的渐变虚线，用 mask 做"行进中的脉冲"，直观表达"同一个认知缺陷
+      在两个环境里被串起来"。悬停浮层锚定在事件盒内部，不会被滚动容器裁切。
+   3) 干预卡片 .intervention —— 五档色温（L0 绿 → L4 玫红）由 --lv 驱动：左侧 3px
+      等级竖条、等级徽标、局部温度晕、右上角括线。色只做强调，不铺面。
+   另外：教师决策台的 KPI 用 1px 发丝线分格（不是卡片阵列），CET 分布用"行内条形"，
+   严格度滑杆的轨道本身就是 L0→L4 的温度刻度。
+   零外部依赖；所有透明度均由 PROTO_SPEC.md §2 的令牌经 color-mix() 派生。
+   ========================================================================== */
+
+/* ===== 1. 学生工作台骨架 ===== */
+
+.work-topbar {
+  display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap; padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-1);
+}
+
+.task-title { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--text); }
+
+/* 任务标题前的信号竖条 */
+.task-title::before { content: ''; flex: 0 0 auto; width: 3px; height: 15px; border-radius: 1px; background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
+
+/* 环境切换：分段控件，激活项由环境色点亮，不用圆角胶囊 */
+.env-switch { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: var(--bg); }
+
+.env-pill {
+  --env: var(--accent);
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--text-3); font-size: 12px; font-weight: 500; letter-spacing: .06em;
+  text-transform: uppercase; cursor: pointer; transition: color var(--dur-1) linear, background var(--dur-1) linear;
+}
+
+.env-pill::before { content: ''; width: 6px; height: 6px; border-radius: 1px; background: color-mix(in srgb, var(--env) 45%, var(--line-2)); }
+.env-pill:hover { color: var(--text-2); background: var(--surface-2); }
+.env-pill.is-active { color: var(--text); background: var(--surface-3); box-shadow: inset 0 -2px 0 var(--env); }
+.env-pill.is-active::before { background: var(--env); box-shadow: 0 0 8px color-mix(in srgb, var(--env) 70%, transparent); }
+.env-pill.env-py, .env-pill[data-env="python"] { --env: var(--py); }
+.env-pill.env-sql, .env-pill[data-env="sql"] { --env: var(--sql); }
+.run-actions { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+
+/* 工作区双栏（冻结比例） */
+.work-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(360px, .85fr); gap: var(--sp-5); align-items: start; margin-top: var(--sp-5); }
+
+/* ===== 2. 编辑器外壳（真正的 textarea 由 JS 处理，此处只负责外观与对齐）
+   行号列与代码区共用同一套行高变量，JS 只需同步 scrollTop / transform ===== */
+
+.editor-panel {
+  --ed-line: 21px;  --ed-pad-y: 12px;  --ed-pad-x: 14px;
+  position: relative; display: flex; flex-direction: column; min-height: 430px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-1);
+}
+
+.editor-toolbar { display: flex; align-items: center; gap: var(--sp-2); flex: 0 0 auto; padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.editor-wrap { position: relative; display: flex; align-items: stretch; flex: 1 1 auto; min-height: 0; background: var(--bg); }
+
+/* 行号列：固定宽度 + 右侧发丝线；溢出由 JS 同步滚动 */
+.editor-gutter {
+  flex: 0 0 auto; min-width: 52px; padding: var(--ed-pad-y) 10px var(--ed-pad-y) 12px; overflow: hidden;
+  border-right: 1px solid var(--line); background: var(--surface-1); color: var(--text-3);
+  font: 400 13px/var(--ed-line) var(--font-mono); font-variant-numeric: tabular-nums;
+  text-align: right; white-space: pre; user-select: none; will-change: transform;
+}
+
+.editor-scroll { position: relative; flex: 1 1 auto; min-width: 0; overflow: auto; overscroll-behavior: contain; }
+.editor-area { position: relative; min-height: 100%; min-width: 100%; }
+
+/* textarea：透明底、无边框、等宽、与行号严格同高 */
+.editor-input {
+  display: block; width: 100%; min-height: 100%; margin: 0; padding: var(--ed-pad-y) var(--ed-pad-x);
+  border: 0; outline: none; resize: none; overflow: auto;
+  background: transparent; color: var(--text); caret-color: var(--accent);
+  font: 400 13px/var(--ed-line) var(--font-mono); font-variant-numeric: tabular-nums;
+  tab-size: 4; white-space: pre; overflow-wrap: normal;
+}
+
+.editor-input::placeholder { color: var(--text-3); }
+
+/* 出错行提示：内描边 + 左侧竖条 + 极淡底色（等级色只做强调） */
+.editor-input.is-invalid {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--err) 60%, transparent), inset 3px 0 0 var(--err);
+  background: color-mix(in srgb, var(--err) 5%, transparent); caret-color: var(--err);
+}
+
+/* ===== 3. 决策点水线 KDP ===== */
+
+.kdp-strip {
+  position: relative; display: flex; align-items: center; gap: var(--sp-2); flex-wrap: nowrap;
+  padding: var(--sp-3) var(--sp-4); overflow-x: auto;
+  border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg);
+}
+
+/* 贯穿的"水线" */
+.kdp-strip::before {
+  content: ''; position: absolute; left: var(--sp-4); right: var(--sp-4); top: 50%; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, var(--line-2), color-mix(in srgb, var(--accent) 32%, var(--line-2)) 50%, var(--line-2));
+}
+
+.kdp-node {
+  --kd: var(--line-2);
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto;
+  padding: 5px 10px; border: 1px solid color-mix(in srgb, var(--kd) 70%, transparent); border-radius: 4px;
+  background: var(--surface-1); color: var(--text-3); font-size: 11px; line-height: 1.5; letter-spacing: .03em;
+  white-space: nowrap; transition: color var(--dur-1) linear, border-color var(--dur-1) linear, background var(--dur-1) linear;
+}
+
+.kdp-node::before { content: ''; width: 6px; height: 6px; border-radius: 1px; background: color-mix(in srgb, var(--kd) 55%, transparent); }
+.kdp-node.is-done { --kd: var(--ok); color: var(--text-2); background: var(--surface-2); }
+
+.kdp-node.is-current {
+  --kd: var(--accent);
+  color: var(--text); background: var(--surface-3); border-color: var(--accent);
+  outline: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 3px;
+  animation: kdp-breathe 2.6s ease-in-out infinite;
+}
+
+.kdp-node.is-current::before { background: var(--accent); box-shadow: 0 0 9px var(--accent-glow); }
+
+/* 未到达的决策点：虚线 + 斜纹 + 降饱和，像被封闭的闸门 */
+.kdp-node.is-locked {
+  --kd: var(--text-3);
+  border-style: dashed; overflow: hidden; cursor: not-allowed;
+  color: color-mix(in srgb, var(--text-3) 78%, transparent); background: var(--surface-1);
+}
+
+.kdp-node.is-locked::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .55; background-image: var(--hatch);
+}
+
+/* ===== 4. 运行条与输出 ===== */
+
+.runbar { display: flex; align-items: center; gap: var(--sp-3); flex: 0 0 auto; padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); background: var(--surface-1); }
+.runbar .small { color: var(--text-3); }
+
+.run-out {
+  margin: 0; padding: var(--sp-3) var(--sp-4); min-height: 96px; max-height: 260px; overflow: auto;
+  border: 1px solid var(--line); border-left: 3px solid var(--line-2); border-radius: var(--r-sm);
+  background: var(--bg); color: var(--text-2); font: 400 12px/1.7 var(--font-mono);
+  font-variant-numeric: tabular-nums; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+
+.run-out.is-ok { border-left-color: var(--ok); color: color-mix(in srgb, var(--ok) 26%, var(--text)); }
+
+.run-out.is-err {
+  border-left-color: var(--err); color: color-mix(in srgb, var(--err) 22%, var(--text));
+  background: linear-gradient(180deg, var(--err-soft), transparent 120px), var(--bg);
+}
+
+/* 运行元信息：单行读数，用间隔点分隔 */
+.run-meta {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-2);
+  color: var(--text-3); font: 400 11px/1.6 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: .02em;
+}
+
+.run-meta > * { display: inline-flex; align-items: center; }
+.run-meta > * + *::before { content: '·'; margin-right: var(--sp-3); color: var(--line-2); }
+
+/* ===== 5. 右侧陪伴区容器 ===== */
+
+.tutor-panel {
+  position: relative; display: flex; flex-direction: column; min-height: 430px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-1);
+}
+
+.tutor-stream {
+  display: flex; flex-direction: column; gap: var(--sp-3); flex: 1 1 auto; min-height: 0;
+  padding: var(--sp-4); overflow-y: auto; overscroll-behavior: contain;
+}
+
+/* ==========================================================================
+   6. 身份特征 ①：干预阶梯 L0–L4（竖向）
+   层级由"脊线 + 节点"表达；当前级 = 发光竖条 + 实心节点 + 扩散脉冲；
+   锁死级 = 斜纹罩 + 封条纹 + 几何锁形 + 降饱和，形成物理闭合感。
+   等级色可由 :nth-child / [data-level] / .level-N 任一写法命中。
+   ========================================================================== */
+
+.ladder { position: relative; display: flex; flex-direction: column; gap: 2px; padding: var(--sp-2) 0; }
+
+/* 贯穿脊线（被节点遮断，形成"刻度尺"感） */
+.ladder::before {
+  content: ''; position: absolute; left: 15px; top: 24px; bottom: 24px; width: 1px; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--line-2) 10%, var(--line-2) 90%, transparent);
+}
+
+.ladder-step {
+  --lv: var(--tint);
+  position: relative; display: flex; align-items: flex-start; flex-wrap: wrap; gap: 2px var(--sp-3);
+  min-height: 46px; padding: var(--sp-2) var(--sp-3);
+  border: 1px solid transparent; border-left: 3px solid transparent; border-radius: var(--r-sm);
+  color: var(--text-2); cursor: pointer;
+  transition: background var(--dur-1) linear, border-color var(--dur-1) linear, color var(--dur-1) linear;
+}
+
+/* 阶梯内容（可选的结构化子元素）：占满整行并纵向堆叠 */
+.ladder-step > :not(.ladder-marker) { flex: 1 1 100%; min-width: 0; }
+.ladder-step:hover { background: var(--surface-2); color: var(--text); }
+
+/* —— 五档等级色（三种写法兼容） —— */
+.ladder-step:nth-child(1), .ladder-step[data-level="0"], .ladder-step.level-0 { --lv: var(--l0); }
+.ladder-step:nth-child(2), .ladder-step[data-level="1"], .ladder-step.level-1 { --lv: var(--l1); }
+.ladder-step:nth-child(3), .ladder-step[data-level="2"], .ladder-step.level-2 { --lv: var(--l2); }
+.ladder-step:nth-child(4), .ladder-step[data-level="3"], .ladder-step.level-3 { --lv: var(--l3); }
+.ladder-step:nth-child(5), .ladder-step[data-level="4"], .ladder-step.level-4 { --lv: var(--l4); }
+
+/* —— 阶梯节点：环用表面色填充以遮断脊线 —— */
+.ladder-marker { position: relative; display: grid; place-items: center; flex: 0 0 22px; width: 22px; height: 22px; margin-top: 1px; }
+.ladder-marker::before, .ladder-marker::after { grid-area: 1 / 1; }
+
+.ladder-marker::before {
+  content: ''; width: 11px; height: 11px; border: 1px solid var(--line-2); border-radius: 50%;
+  background: var(--surface-1); transition: background var(--dur-1) linear, border-color var(--dur-1) linear, box-shadow var(--dur-2) linear;
+}
+
+/* —— 当前级：左侧发光竖条 + 实心节点 + 环形脉冲 —— */
+.ladder-step.is-active {
+  color: var(--text); border-color: color-mix(in srgb, var(--lv) 32%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--lv) 13%, transparent), transparent 68%), var(--surface-2);
+}
+
+.ladder-step.is-active::before {
+  content: ''; position: absolute; left: 0; top: 5px; bottom: 5px; width: 3px; border-radius: 2px;
+  background: var(--lv); box-shadow: 0 0 12px color-mix(in srgb, var(--lv) 78%, transparent);
+}
+
+.ladder-step.is-active .ladder-marker::before {
+  border-color: var(--lv); background: var(--lv); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lv) 16%, transparent);
+}
+
+/* 环形脉冲（几何扩散，非 emoji 装饰） */
+.ladder-step.is-active .ladder-marker::after {
+  content: ''; width: 11px; height: 11px; border: 1px solid var(--lv); border-radius: 50%;
+  animation: ladder-pulse 2.2s var(--ease) infinite;
+}
+
+/* —— 锁死级：斜纹遮罩 + 封条纹 + 降饱和，形成物理闭合 —— */
+.ladder-step.is-locked {
+  color: var(--text-3); cursor: not-allowed; overflow: hidden; background: var(--surface-1);
+  border-color: color-mix(in srgb, var(--line) 80%, transparent); filter: saturate(.35);
+}
+
+.ladder-step.is-locked::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .7; background-image: var(--hatch);
+}
+
+.ladder-step.is-locked::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: repeating-linear-gradient(135deg, var(--line-2) 0 2px, transparent 2px 4px);
+}
+
+/* 几何锁形：锁体（下移）+ 锁梁（上移），两个伪元素拼合 */
+.ladder-step.is-locked .ladder-marker::before {
+  width: 12px; height: 9px; border: 1px solid var(--line-2); border-radius: 1.5px;
+  background: var(--surface-2); transform: translateY(2.5px);
+}
+
+.ladder-step.is-locked .ladder-marker::after {
+  content: ''; width: 8px; height: 6px; border: 1px solid var(--line-2); border-bottom: 0;
+  border-radius: 4px 4px 0 0; transform: translateY(-4px); animation: none;
+}
+
+/* —— 阶梯条目的可选结构化子元素 —— */
+.ladder-step-head { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.ladder-step-code { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--lv); }
+.ladder-step-name { font-size: 13px; font-weight: 500; color: currentColor; }
+.ladder-step-hint, .ladder-step-body { font-size: 12px; line-height: 1.65; color: var(--text-3); }
+.ladder-step.is-locked .ladder-step-code, .ladder-step.is-locked .ladder-step-name { color: var(--text-3); }
+
+/* 点击某级只展开"该级会做什么 / 被禁止什么"，不直接给内容 */
+.ladder-step-detail {
+  display: flex; flex-direction: column; gap: 4px; margin-top: 6px; padding: 8px 10px;
+  border-left: 2px solid color-mix(in srgb, var(--lv) 55%, transparent); border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--surface-1); font-size: 12px; line-height: 1.65; color: var(--text-2);
+}
+
+/* ==========================================================================
+   7. 身份特征 ③：干预卡片（五档色温 L0 绿 → L4 玫红）
+   ========================================================================== */
+
+.intervention {
+  --lv: var(--tint);
+  position: relative; display: flex; flex-direction: column; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4) var(--sp-4); overflow: hidden;
+  border: 1px solid var(--line); border-left: 3px solid var(--lv); /* 等级竖条 */
+  border-radius: var(--r-sm); background: var(--surface-2); animation: iv-in .3s var(--ease) both;
+}
+
+/* 局部温度晕（≤76px，不是大面积铺色） */
+.intervention::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 76px; pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--lv) 14%, transparent), transparent);
+}
+
+/* 右上角括线：与面板角标同一套几何语言 */
+.intervention::after {
+  content: ''; position: absolute; top: 0; right: 0; width: 16px; height: 16px; pointer-events: none;
+  border-top: 1px solid color-mix(in srgb, var(--lv) 62%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--lv) 62%, transparent);
+}
+
+/* —— 五档色温 —— */
+.intervention.level-0, .intervention[data-level="0"] { --lv: var(--l0); }
+.intervention.level-1, .intervention[data-level="1"] { --lv: var(--l1); }
+.intervention.level-2, .intervention[data-level="2"] { --lv: var(--l2); }
+.intervention.level-3, .intervention[data-level="3"] { --lv: var(--l3); }
+.intervention.level-4, .intervention[data-level="4"] { --lv: var(--l4); }
+
+.intervention-head {
+  position: relative; display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap;
+  padding-bottom: var(--sp-2); border-bottom: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+}
+
+/* 等级徽标：边框 + 淡底 + 菱形点，一眼可辨 */
+.level-badge {
+  display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; height: 20px; padding: 0 8px 0 7px;
+  border: 1px solid color-mix(in srgb, var(--lv) 62%, transparent); border-radius: 4px;
+  background: color-mix(in srgb, var(--lv) 15%, transparent); color: color-mix(in srgb, var(--lv) 80%, var(--text));
+  font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: .08em; text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.level-badge::before { content: ''; width: 6px; height: 6px; border-radius: 1px; background: var(--lv); transform: rotate(45deg); }
+
+.intervention-body {
+  position: relative; font-size: 13.5px; line-height: 1.78; color: var(--text);
+  white-space: pre-line; /* 保留 JS 注入的换行，同时不破坏中文折行 */
+}
+
+.intervention-body code, .intervention-body pre, .intervention-body .skeleton-code { font-family: var(--font-mono); font-size: 12.5px; white-space: pre; }
+
+.intervention-body code {
+  padding: 1px 5px; border: 1px solid var(--line-2); border-radius: 4px;
+  background: var(--surface-1); color: color-mix(in srgb, var(--lv) 45%, var(--text));
+}
+
+.intervention-body .slot-blank { color: var(--lv); font-weight: 600; } /* L3 骨架中的 ___ 占位符 */
+
+.intervention-body pre {
+  margin: var(--sp-2) 0 0; padding: var(--sp-3); overflow-x: auto;
+  border: 1px solid var(--line-2); border-left: 2px solid var(--lv); border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--bg); color: var(--text-2); line-height: 1.7;
+}
+
+/* "为什么给这一级"：规格要求的解释行，用等级色键线标注 */
+.intervention-why {
+  position: relative; padding: 8px 10px 8px 12px;
+  border-left: 2px solid color-mix(in srgb, var(--lv) 58%, transparent); border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--surface-1); color: var(--text-2); font-size: 12px; line-height: 1.7; font-variant-numeric: tabular-nums;
+}
+
+.intervention-why::before {
+  content: ''; position: absolute; left: -5px; top: 13px; width: 7px; height: 7px;
+  border: 1px solid var(--lv); background: var(--surface-2); transform: rotate(45deg);
+}
+
+/* 可选：被等级过滤屏蔽的槽位 / 越界拦截记录（对应"三层过滤"） */
+.intervention-slots { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--text-3); }
+.slot { padding: 2px 7px; border: 1px dashed var(--line-2); border-radius: 4px; font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
+
+.slot.is-blocked {
+  color: color-mix(in srgb, var(--err) 55%, var(--text-3)); background: var(--err-soft);
+  border-color: color-mix(in srgb, var(--err) 40%, transparent);
+  text-decoration: line-through; text-decoration-thickness: 1px;
+}
+
+.intervention-violation {
+  padding: 6px 10px; border-left: 2px solid var(--warn); border-radius: 0 4px 4px 0;
+  background: var(--warn-soft); font-size: 11.5px; line-height: 1.6; color: color-mix(in srgb, var(--warn) 42%, var(--text));
+}
+
+/* ===== 8. 帮助预算条 ===== */
+
+.budget { display: flex; flex-direction: column; gap: 6px; }
+
+.budget-label {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3);
+  font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); font-variant-numeric: tabular-nums;
+}
+
+.budget-bar { --budget: 0%; position: relative; height: 8px; overflow: hidden; border: 1px solid var(--line-2); border-radius: 3px; background: var(--bg); }
+
+/* 五格刻度：与 L0–L4 一一对应 */
+.budget-bar::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 20%); }
+
+.budget-fill {
+  position: relative; height: 100%; width: var(--budget, 0%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--l0) 55%, transparent), color-mix(in srgb, var(--tint) 85%, transparent));
+  transition: width var(--dur-3) var(--ease);
+}
+
+/* 前沿光标 */
+.budget-fill::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 2px; background: var(--tint); box-shadow: 0 0 9px color-mix(in srgb, var(--tint) 78%, transparent); }
+
+/* ===== 9. 学习者状态（三态覆盖度 + 证据可追溯入口） ===== */
+
+.learner-state { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-1); }
+
+.state-row {
+  display: flex; align-items: center; gap: var(--sp-3); padding: 8px var(--sp-3);
+  border-top: 1px dashed color-mix(in srgb, var(--line) 90%, transparent);
+  font-size: 12.5px; color: var(--text-3);
+}
+
+.state-row:first-child { border-top: 0; }
+.state-row:hover { background: var(--surface-2); }
+.state-value { margin-left: auto; font-size: 12.5px; color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* 三态覆盖度（刻意不使用百分比） */
+.state-value.is-touched { color: var(--text-3); }
+.state-value.is-guided { color: var(--warn); }
+.state-value.is-independent { color: var(--ok); }
+
+/* 证据可追溯按钮：虚线框 + 三层证据堆叠几何符号 */
+.provenance-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px 2px 6px;
+  border: 1px dashed color-mix(in srgb, var(--line-2) 92%, transparent); border-radius: 4px; background: transparent;
+  color: var(--text-3); font-size: 11px; line-height: 1.6; letter-spacing: .03em;
+  font-variant-numeric: tabular-nums; cursor: pointer;
+  transition: color var(--dur-1) linear, border-color var(--dur-1) linear, background var(--dur-1) linear;
+}
+
+.provenance-btn::before { content: ''; width: 9px; height: 8px; opacity: .8; background-image: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 3px); }
+.provenance-btn:hover { color: var(--accent); border-style: solid; border-color: var(--accent-line); background: var(--accent-soft); }
+
+/* ==========================================================================
+   10. 身份特征 ②：跨系统导轨 Rail
+   顶部预留 56px 空白：悬停浮层锚定在事件盒内部上方，不会被滚动容器裁切。
+   ========================================================================== */
+
+.rail { position: relative; padding: 56px var(--sp-4) var(--sp-4); overflow-x: auto; overflow-y: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-1); }
+.rail-track { position: relative; display: flex; align-items: flex-end; gap: var(--sp-2); min-width: max-content; min-height: 150px; }
+
+/* —— 事件：竖线 + 落在轴上的菱形节点 —— */
+.rail-event {
+  --ev: var(--accent);
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px;
+  flex: 0 0 auto; width: 132px; min-height: 148px; padding: 26px 6px 12px;
+  color: var(--text-2); font-size: 11px; line-height: 1.55; letter-spacing: .01em;
+  text-align: center; font-variant-numeric: tabular-nums; cursor: default;
+}
+
+.rail-event.env-py, .rail-event[data-env="python"] { --ev: var(--py); }
+.rail-event.env-sql, .rail-event[data-env="sql"] { --ev: var(--sql); }
+
+/* 竖线：从轴上长出，向上渐隐 */
+.rail-event::after {
+  content: ''; position: absolute; left: 50%; bottom: 0; width: 1px; height: 100%;
+  background: linear-gradient(to top, color-mix(in srgb, var(--ev) 78%, transparent), color-mix(in srgb, var(--ev) 8%, transparent));
+  transition: background var(--dur-1) linear;
+}
+
+/* 轴上的菱形节点 */
+.rail-event::before {
+  content: ''; position: absolute; left: 50%; bottom: -4.5px; width: 9px; height: 9px; margin-left: -4.5px;
+  border: 1px solid var(--ev); background: var(--surface-1); transform: rotate(45deg);
+  transition: box-shadow var(--dur-1) linear, background var(--dur-1) linear;
+}
+
+.rail-event:hover { color: var(--text); }
+
+.rail-event:hover::before {
+  background: var(--ev);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ev) 18%, transparent), 0 0 12px color-mix(in srgb, var(--ev) 65%, transparent);
+}
+
+.rail-event:hover::after { background: linear-gradient(to top, var(--ev), color-mix(in srgb, var(--ev) 16%, transparent)); }
+
+/* 悬停浮层：锚在事件盒内，因此不会被 .rail 的横向滚动裁切 */
+.rail-event .tooltip { top: 0; left: 50%; transform: translate(-50%, -4px); }
+.rail-event:hover .tooltip, .rail-event:focus-within .tooltip, .rail-event .tooltip.is-open { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.rail-event .tooltip-inner { text-align: left; white-space: nowrap; }
+
+/* 首尾事件：浮层贴边对齐 */
+.rail-event:first-child .tooltip { left: 0; transform: translate(0, -4px); }
+.rail-event:first-child:hover .tooltip { transform: translate(0, 0); }
+.rail-event:last-child .tooltip { left: auto; right: 0; transform: translate(0, -4px); }
+.rail-event:last-child:hover .tooltip { transform: translate(0, 0); }
+
+/* —— 同源连线：py → accent → sql 的渐变虚线 + 行进脉冲 —— */
+.rail-link {
+  position: absolute; height: 0; pointer-events: none;
+  left: var(--sp-5); right: var(--sp-5); top: 30px; /* JS 通常覆写 left/width/top，这里给兜底值 */
+}
+
+.rail-link::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background-image: linear-gradient(90deg, var(--py), var(--accent) 48%, var(--sql));
+  /* mask 只使用 alpha（黑 / 透明），不向页面引入任何设计色值 */
+  -webkit-mask-image: repeating-linear-gradient(90deg, black 0 5px, transparent 5px 11px);
+  mask-image: repeating-linear-gradient(90deg, black 0 5px, transparent 5px 11px);
+  -webkit-mask-size: 11px 100%; mask-size: 11px 100%; animation: rail-march 1.5s linear infinite;
+}
+
+/* 两端端点竖标（同一伪元素用两层背景画左右各一） */
+.rail-link::after {
+  content: ''; position: absolute; left: -1px; right: -1px; top: -3px; height: 7px;
+  background-image: linear-gradient(var(--py), var(--py)), linear-gradient(var(--sql), var(--sql));
+  background-size: 1px 7px, 1px 7px; background-position: 0 0, 100% 0; background-repeat: no-repeat;
+}
+
+/* —— 横轴：1px 基线 + 刻度 + 时间标签 —— */
+.rail-axis {
+  position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-4);
+  margin: 0 2px; padding-top: 8px; border-top: 1px solid var(--line-2); color: var(--text-3);
+  font: 400 11px/1.6 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: .02em;
+}
+
+.rail-axis::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -4px; height: 4px; opacity: .85; pointer-events: none;
+  background-image: repeating-linear-gradient(90deg, var(--line-2) 0 1px, transparent 1px 40px);
+}
+
+/* ===== 11. 教师决策台 ===== */
+
+.t-console { display: flex; flex-direction: column; gap: var(--sp-5); }
+
+.t-topbar {
+  position: sticky; top: 54px; z-index: 30; display: flex; align-items: center; gap: var(--sp-4);
+  flex-wrap: wrap; padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line); border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--surface-1) 94%, transparent); backdrop-filter: blur(8px);
+}
+
+/* 班级选择：原生 select，深色字段外观；data-URI 内的色值即 --text-2 的字面量 */
+.class-select {
+  height: 34px; min-width: 168px; padding: 0 30px 0 11px;
+  border: 1px solid var(--line-2); border-radius: var(--r-sm); background-color: var(--surface-2);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M0 1.2 4.5 5.6 9 1.2' fill='none' stroke='%23A9B4C4' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 11px center;
+  color: var(--text); font-size: 13px; appearance: none; cursor: pointer;
+}
+
+.class-select:hover { border-color: color-mix(in srgb, var(--line-2) 55%, var(--text-3)); }
+.class-select option { background: var(--surface-2); color: var(--text); }
+
+/* 严格度 λ：滑杆轨道本身就是 L0→L4 的温度刻度 */
+.strictness { display: flex; align-items: center; gap: var(--sp-3); padding: 5px var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); }
+.strictness-slider { -webkit-appearance: none; appearance: none; width: 172px; height: 20px; background: transparent; cursor: pointer; }
+
+.strictness-slider::-webkit-slider-runnable-track, .strictness-slider::-moz-range-track {
+  height: 6px; border: 1px solid var(--line-2); border-radius: 3px;
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--l0) 55%, transparent),
+    color-mix(in srgb, var(--l2) 55%, transparent) 52%, color-mix(in srgb, var(--l4) 55%, transparent));
+}
+
+/* 菱形滑块：与导轨节点同一套几何语言 */
+.strictness-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 13px; height: 13px; margin-top: -4.5px;
+  border: 1px solid var(--accent); border-radius: 2px; background: var(--surface-1);
+  transform: rotate(45deg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.strictness-slider::-moz-range-thumb { width: 12px; height: 12px; border: 1px solid var(--accent); border-radius: 2px; background: var(--surface-1); }
+
+.strictness-value {
+  min-width: 46px; padding: 4px 7px; border: 1px solid var(--line-2); border-radius: 4px;
+  background: var(--surface-1); color: var(--text); font-size: 12px; font-weight: 600;
+  text-align: center; font-variant-numeric: tabular-nums;
+}
+
+/* —— KPI：1px 发丝线分格，而不是卡片阵列 —— */
+.t-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 1px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--line); }
+.kpi { display: flex; flex-direction: column; gap: 3px; padding: var(--sp-3) var(--sp-4); background: var(--surface-1); transition: background var(--dur-1) linear; }
+.kpi:hover { background: var(--surface-2); }
+.kpi-value { font-size: 26px; font-weight: 600; line-height: 1.12; letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+.kpi-label { font-size: 11px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--text-3); }
+.kpi-delta { font-size: 11px; letter-spacing: .02em; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.kpi-delta.is-up { color: var(--ok); }
+.kpi-delta.is-down { color: var(--err); }
+
+/* —— CET 分布：行内条形（文字压在低透明度条上，保持可读） —— */
+.t-cet-chart { display: flex; flex-direction: column; gap: 6px; }
+
+.cet-bar {
+  --cet: var(--accent);
+  position: relative; display: flex; align-items: center; gap: var(--sp-3);
+  min-height: 30px; padding: 5px 10px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 4px; background: var(--surface-1);
+}
+
+/* 装饰性温度轮转，让 CET 分布一眼可分辨 */
+.cet-bar:nth-child(5n+1) { --cet: var(--l0); }
+.cet-bar:nth-child(5n+2) { --cet: var(--l1); }
+.cet-bar:nth-child(5n+3) { --cet: var(--l2); }
+.cet-bar:nth-child(5n+4) { --cet: var(--l3); }
+.cet-bar:nth-child(5n+5) { --cet: var(--l4); }
+
+.cet-bar-fill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: var(--pct, 0%); border-left: 2px solid var(--cet);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--cet) 34%, transparent), color-mix(in srgb, var(--cet) 12%, transparent));
+  transition: width var(--dur-3) var(--ease);
+}
+
+.cet-bar-label {
+  position: relative; z-index: 1; display: flex; align-items: center; gap: var(--sp-2); min-width: 0;
+  font-size: 12.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.cet-bar-value { position: relative; z-index: 1; margin-left: auto; flex: 0 0 auto; font-size: 12px; font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+/* —— 表格：用 1px 分隔线代替斑马纹与阴影 —— */
+.t-tables { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.t-table { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-1); }
+
+.t-row { display: flex; align-items: center; gap: var(--sp-3); padding: 9px var(--sp-4); border-top: 1px solid var(--line); font-size: 13px; color: var(--text-2); }
+.t-row:first-child { border-top: 0; }
+.t-row:hover { background: var(--surface-2); }
+
+.t-row.is-head, .t-head-row {
+  padding: 7px var(--sp-4); background: var(--surface-2);
+  font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--text-3);
+}
+
+.t-cell { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t-cell:first-child { flex: 0 0 92px; }
+.t-cell.is-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+.t-cell.is-wide { flex: 2 1 0; }
+.t-cell.is-right { margin-left: auto; text-align: right; }
+
+.t-badge {
+  --chip: var(--text-3);
+  display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; padding: 1px 7px;
+  border: 1px solid color-mix(in srgb, var(--chip) 45%, var(--line-2)); border-radius: 3px;
+  background: color-mix(in srgb, var(--chip) 12%, transparent); color: color-mix(in srgb, var(--chip) 76%, var(--text));
+  font-size: 11px; font-weight: 600; line-height: 1.6; letter-spacing: .04em; font-variant-numeric: tabular-nums;
+}
+
+.t-badge::before { content: ''; width: 5px; height: 5px; background: var(--chip); border-radius: 1px; }
+.t-badge.is-alert { --chip: var(--err); }
+.t-badge.is-alert::before { animation: dot-pulse 1.8s ease-in-out infinite; }
+.t-badge.is-warn { --chip: var(--warn); }
+.t-badge.is-ok { --chip: var(--ok); }
+
+/* —— 需人工介入名单 —— */
+.t-remind { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+.remind-item {
+  position: relative; padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line); border-left: 3px solid var(--err); border-radius: var(--r-sm);
+  background: var(--surface-2); transition: background var(--dur-1) linear;
+}
+
+.remind-item:hover { background: var(--surface-3); }
+.remind-name { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; font-size: 13px; font-weight: 600; color: var(--text); letter-spacing: .01em; }
+.remind-reason { margin-top: 4px; font-size: 12px; line-height: 1.65; color: var(--text-3); }
+
+/* —— 跨课程缺陷关联 —— */
+.t-cross { display: flex; flex-direction: column; gap: var(--sp-3); }
+.cross-group { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-1); }
+
+.cross-group-head, .cross-group-title {
+  display: flex; align-items: center; gap: var(--sp-2); padding: 8px var(--sp-4);
+  border-bottom: 1px solid var(--line); background: var(--surface-2);
+  font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--text-2);
+}
+
+.cross-item { display: flex; align-items: center; gap: var(--sp-3); padding: 8px var(--sp-4); border-top: 1px solid var(--line); font-size: 12.5px; color: var(--text-2); }
+.cross-item:first-child { border-top: 0; }
+.cross-item:hover { background: var(--surface-2); }
+
+/* 微型"同源"符号：py 端 + 虚线 + sql 端（呼应导轨） */
+.cross-item::before {
+  content: ''; flex: 0 0 26px; width: 26px; height: 10px;
+  background-image: linear-gradient(var(--py), var(--py)), linear-gradient(var(--sql), var(--sql)),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 70%, transparent) 0 3px, transparent 3px 6px);
+  background-size: 7px 1px, 7px 1px, 12px 1px; background-position: 0 50%, 100% 50%, 50% 50%; background-repeat: no-repeat;
+}
+
+/* ===== 12. 实验 / 测试模式 ===== */
+
+.exp-banner {
+  --exp: var(--accent);
+  position: relative; display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap;
+  padding: 9px var(--sp-4) 9px var(--sp-5); border-bottom: 1px solid color-mix(in srgb, var(--exp) 30%, var(--line));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--exp) 13%, transparent), transparent 70%), var(--surface-2);
+  color: var(--text-2); font-size: 12.5px; line-height: 1.6; letter-spacing: .01em;
+}
+
+.exp-banner::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--exp); }
+
+/* 未受助迁移测试：AI 入口物理关闭，视觉上必须"上锁" */
+.exp-banner.is-test {
+  --exp: var(--err); color: color-mix(in srgb, var(--err) 22%, var(--text));
+  background:
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--err) 8%, transparent) 0 1px, transparent 1px 8px),
+    linear-gradient(90deg, color-mix(in srgb, var(--err) 15%, transparent), transparent 70%), var(--surface-2);
+}
+
+.exp-banner::after { content: ''; width: 7px; height: 7px; margin-left: auto; border-radius: 1px; background: var(--exp); animation: dot-pulse 1.8s ease-in-out infinite; }
+
+/* AI 面板锁定遮罩：覆盖 .tutor-panel，不可绕过 */
+.ai-locked {
+  position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; padding: var(--sp-4);
+  background:
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--line-2) 30%, transparent) 0 1px, transparent 1px 9px),
+    color-mix(in srgb, var(--surface-1) 92%, transparent);
+  backdrop-filter: blur(3px); animation: iv-in var(--dur-2) var(--ease) both;
+}
+
+.ai-locked .lockout { margin: 0; }
+.ai-locked .tutor-stream { filter: saturate(.25); }
+
+/* 模式切换：分段控件，激活项用底部信号条 */
+.mode-switch { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: var(--bg); }
+
+.mode-pill {
+  padding: 6px 13px; border: 0; border-radius: 6px; background: transparent; color: var(--text-3);
+  font-size: 12px; font-weight: 500; letter-spacing: .03em; cursor: pointer;
+  transition: color var(--dur-1) linear, background var(--dur-1) linear;
+}
+
+.mode-pill:hover { color: var(--text-2); background: var(--surface-2); }
+.mode-pill.is-active { color: var(--text); background: var(--surface-3); box-shadow: inset 0 -2px 0 var(--accent); }
+
+/* ===== 13. 关键帧 ===== */
+
+@keyframes ladder-pulse { 0% { transform: scale(1); opacity: .85; } 70% { transform: scale(2.15); opacity: 0; } 100% { transform: scale(2.15); opacity: 0; } }
+@keyframes rail-march { from { -webkit-mask-position: 0 0; mask-position: 0 0; } to { -webkit-mask-position: 11px 0; mask-position: 11px 0; } }
+@keyframes dot-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .28; } }
+@keyframes kdp-breathe { 0%, 100% { outline-color: color-mix(in srgb, var(--accent) 45%, transparent); } 50% { outline-color: color-mix(in srgb, var(--accent) 16%, transparent); } }
+@keyframes iv-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ===== 14. 响应式 ===== */
+
+@media (max-width: 1240px) {
+  .work-grid { grid-template-columns: minmax(0, 1fr); }
+  .tutor-panel { min-height: 320px; }
+}
+
+@media (max-width: 720px) {
+  .rail-event { width: 112px; }
+  .strictness-slider { width: 128px; }
+  .t-cell:first-child { flex: 0 0 68px; }
+  .kpi-value { font-size: 22px; }
+}
+
+/* ===== 15. 降级：尊重 prefers-reduced-motion ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ladder-step.is-active .ladder-marker::after,
+  .rail-link::before,
+  .kdp-node.is-current,
+  .t-badge.is-alert::before,
+  .exp-banner::after,
+  .intervention,
+  .ai-locked { animation: none !important; }
+
+  .rail-link::before { -webkit-mask-image: none; mask-image: none; opacity: .8; }
+  .budget-fill, .cet-bar-fill { transition: none; }
+}
+
+/* ===== 16. 追加类名（契约 v1.1 登记，供前端 JS 对接） ===== */
+
+/* 编辑器行号槽：出错行用错误色标出——它是"定位证据"的视觉锚，不是装饰 */
+.gutter-line {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  padding-right: var(--sp-2);
+  border-right: 1px solid var(--line);
+}
+.gutter-line.is-err {
+  color: var(--err);
+  background: color-mix(in srgb, var(--err) 12%, transparent);
+  border-right-color: color-mix(in srgb, var(--err) 55%, transparent);
+  font-weight: 600;
+}
+
+/* 只读高亮层的词法着色（全部由冻结令牌派生） */
+.tok { color: var(--text); }
+.tok-kw  { color: var(--accent); font-weight: 600; }
+.tok-str { color: var(--l0); }
+.tok-com { color: var(--text-3); font-style: italic; }
+.tok-num { color: var(--l2); }
+.tok-op  { color: var(--text-2); }
+.tok-fn  { color: var(--l1); }
+
+/* 任务选择器：与 .class-select 同源外观，避免两套下拉风格 */
+.task-select {
+  appearance: none;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 6px 26px 6px var(--sp-3);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%234A5A70'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+}
+.task-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* "申请更高一级"按钮：用 L3 色描边，暗示它提升的是干预强度 */
+.btn-next {
+  border: 1px solid color-mix(in srgb, var(--l3) 60%, var(--line));
+  color: var(--text);
+  background: color-mix(in srgb, var(--l3) 12%, var(--surface-2));
+}
+.btn-next:hover:not(.is-disabled) {
+  border-color: var(--l3);
+  background: color-mix(in srgb, var(--l3) 20%, var(--surface-2));
+}
+.btn-next.is-disabled { opacity: .5; cursor: not-allowed; }
+
+/* CET 分布条内的环境分段：Python / SQL 占比一目了然（跨系统叙事的视觉支撑） */
+.cet-seg {
+  display: flex;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.cet-seg > .seg-py,
+.cet-seg > .seg-sql { height: 100%; }
+.cet-seg > .seg-py  { background: var(--py); }
+.cet-seg > .seg-sql { background: var(--sql); }
+
+/* ==========================================================================
+   17. 可用性重排（v1.2）：把"给评委看的控制台"改回"给人用的页面"
+   —— 首屏必须回答三件事：这是什么、我该点哪、点了会发生什么
+   ========================================================================== */
+
+/* 17.1 新手引导条：四步说明 + 主标题 */
+.page-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+  gap: var(--sp-5);
+  align-items: center;
+  padding: var(--sp-5) var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent 42%),
+    var(--surface-1);
+}
+.page-intro-title {
+  margin: 0 0 var(--sp-2);
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: .2px;
+}
+.page-intro-sub {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.75;
+}
+.page-intro-sub strong { color: var(--accent); font-weight: 600; }
+
+.step-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2) var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 7px var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+.step-no {
+  flex: 0 0 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 17.2 三区栅格：题目 | 代码 | AI 教练（与旧版左右二分不同） */
+.work-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, .82fr) minmax(0, 1.5fr) minmax(320px, .92fr);
+  gap: var(--sp-4);
+  align-items: start;
+}
+.col-task, .col-code, .col-tutor { min-width: 0; }
+
+/* 17.3 工具条：主行动按钮要显眼（旧版"运行"和一堆 chip 混在一起） */
+.task-headline { gap: 2px; }
+.btn-run {
+  padding: 9px 22px;
+  font-size: 13.5px;
+  font-weight: 650;
+  letter-spacing: .3px;
+}
+.btn-run.is-loading .btn-run-label::after { content: '…'; }
+.mode-switch-label {
+  color: var(--text-3);
+  font-size: 11px;
+  margin-right: var(--sp-1);
+}
+.brand-sub {
+  color: var(--text-3);
+  font-size: 12px;
+  padding-left: var(--sp-2);
+  border-left: 1px solid var(--line);
+  margin-left: var(--sp-1);
+}
+
+/* 17.4 题目区 */
+.task-desc {
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--text);
+}
+.task-desc strong, .task-desc b { color: var(--accent); font-weight: 600; }
+.callout {
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+.callout-title {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.hint-line { display: flex; gap: var(--sp-2); align-items: flex-start; line-height: 1.7; }
+
+/* 17.5 AI 教练：当前等级 + 折叠的阶梯 + 可读的预算说明 */
+.tutor-current {
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+.tutor-level-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--tint) 55%, var(--line));
+  background: color-mix(in srgb, var(--tint) 16%, transparent);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 650;
+}
+.stream-title {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--text-2);
+  letter-spacing: .3px;
+}
+
+/* 折叠块（原生 details）：默认展开最重要的那块，其余收起，避免首屏噪声 */
+.fold { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); }
+.fold-summary {
+  cursor: pointer;
+  padding: var(--sp-3);
+  font-size: 12.5px;
+  color: var(--text-2);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.fold-summary::-webkit-details-marker { display: none; }
+.fold-summary::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-right: 1.5px solid var(--text-3);
+  border-bottom: 1.5px solid var(--text-3);
+  transform: rotate(-45deg);
+  transition: transform .18s ease;
+}
+.fold[open] > .fold-summary::before { transform: rotate(45deg); }
+.fold > .ladder { padding: 0 var(--sp-3) var(--sp-3); }
+.fold-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-sm); }
+
+/* 17.6 学习档案标签页 */
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+.tab {
+  flex: 1;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-3);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.tab:hover { color: var(--text-2); }
+.tab.is-active {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface-3));
+  color: var(--text);
+  font-weight: 600;
+}
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tab-lead { line-height: 1.8; }
+.chip-mini { padding: 0 7px; font-size: 11px; }
+
+/* 17.7 运行结果：失败时左边框转为错误色（一眼看出过没过） */
+.panel-result .panel-body { gap: var(--sp-3); }
+.panel-result.is-ok  { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
+.panel-result.is-err { border-color: color-mix(in srgb, var(--err) 45%, var(--line)); }
+#run-status.is-ok  { border-color: color-mix(in srgb, var(--ok) 55%, var(--line)); color: var(--ok); }
+#run-status.is-err { border-color: color-mix(in srgb, var(--err) 55%, var(--line)); color: var(--err); }
+
+/* 17.8 响应式：窄屏时把题目提到最前、三区变单列（学习顺序：读题 → 写码 → 看提示） */
+@media (max-width: 1180px) {
+  .work-grid { grid-template-columns: minmax(0, 1fr) minmax(320px, .8fr); }
+  .col-task { grid-column: 1 / -1; }
+  .page-intro { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .work-grid { grid-template-columns: minmax(0, 1fr); }
+  .col-task { order: -1; }
+  .step-list { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   18. 入口页与演示脚本（v1.2）
+   ========================================================================== */
+
+/* 入口卡片：主要入口要明显比次要信息重 */
+.entry-card { border-color: var(--line-2); }
+.entry-card .btn-run { align-self: flex-start; }
+
+/* 代码行展示：入口页的核心例证用"一行代码块"呈现，而不是裸 <pre> */
+.code-line {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  font-size: 12.5px;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* 演示步骤：带序号、可扫读，答辩前照着走 */
+.demo-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--sp-2);
+}
+.demo-steps > li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+.demo-steps > li:nth-child(4) {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface-2));
+}
+.demo-steps strong { color: var(--text); }
+.demo-steps .step-no { margin-top: 1px; }
+
+/* 折叠块内的说明段落：缩进一点，读起来像注释而不是正文 */
+.fold .panel-body small, .fold .panel-body .small { line-height: 1.85; }
+
+/* ==========================================================================
+   19. v1.3 可用性增强（依据竞品调研的硬约定）
+   —— AI 内容默认不展开 / 底部常驻动作条 / 术语用 ⓘ 而非悬停 / 第一步可关闭
+   ========================================================================== */
+
+/* 19.1 第一步引导条：一行、可关闭、不做全屏遮罩式引导 */
+.first-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface-2));
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.first-step-mark {
+  flex: 0 0 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+}
+.first-step-text { flex: 1; color: var(--text); }
+.first-step-close {
+  appearance: none;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--text-3);
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.first-step-close:hover { color: var(--text); border-color: var(--text-3); }
+.first-step-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* 19.2 底部常驻动作条：主按钮永远在同一个位置（不用滚动去找） */
+.action-bar {
+  position: sticky;
+  bottom: var(--sp-3);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--surface-2) 92%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-bar);
+}
+.action-bar-note { max-width: 46ch; line-height: 1.6; }
+#action-status.is-ok, #action-status.chip-ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 50%, var(--line)); }
+#action-status.chip-err { color: var(--err); border-color: color-mix(in srgb, var(--err) 50%, var(--line)); }
+
+/* 19.3 浮动「需要提示吗」：入口常驻可见、内容不展开；失败 2 次后增强 */
+.hint-fab {
+  position: fixed;
+  right: var(--sp-5);
+  bottom: 84px;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--l2) 55%, var(--line));
+  background: color-mix(in srgb, var(--l2) 16%, var(--surface-2));
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: var(--shadow-2);
+  transition: transform .16s ease, background .16s ease;
+}
+.hint-fab:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--l2) 26%, var(--surface-2)); }
+.hint-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hint-fab-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+/* 19.4 术语说明浮层 + 结果用例行 */
+.glossary-item {
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+.glossary-term {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.test-case.is-fail {
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--err) 8%, transparent);
+}
+#help-drawer { max-width: 460px; }
+#help-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(15, 23, 42, .38); }
+
+/* 19.5 AI 收起时的栅格：两列拉宽，编辑器和题目都变宽（不再有第三条窄栏） */
+.work-grid.tutor-collapsed { grid-template-columns: minmax(300px, .85fr) minmax(0, 1.85fr); }
+@media (max-width: 1180px) {
+  .work-grid.tutor-collapsed { grid-template-columns: minmax(0, 1fr) minmax(320px, .8fr); }
+}
+@media (max-width: 900px) {
+  .work-grid.tutor-collapsed { grid-template-columns: minmax(0, 1fr); }
+  .action-bar { flex-wrap: wrap; gap: var(--sp-2); }
+  .hint-fab { right: var(--sp-4); bottom: 96px; }
+}
+
+/* ==========================================================================
+   20. 动效层（GSAP / Anime.js / Lottie）与白底主题的衔接
+   · 有 GSAP 时关掉 CSS 自带的入场动画，避免两套动画争抢同一属性
+   · Lottie 对勾的容器与降级样式
+   ========================================================================== */
+
+/* Lottie 对勾：放在"运行结果"状态胶囊旁，通过时画出来，失败时移除 */
+.zx-lottie-check {
+  display: inline-block;
+  vertical-align: -3px;
+  margin-left: 2px;
+  line-height: 1;
+}
+.zx-lottie-check.is-fallback { color: var(--ok); font-size: 15px; font-weight: 700; }
+.zx-lottie-check svg { display: block; }
+#run-status { display: inline-flex; align-items: center; gap: 2px; }
+
+/* 有 GSAP 时让 CSS 入场动画让位（否则同一元素被两边同时改 opacity/transform） */
+.has-gsap .intervention { animation: none; }
+.has-gsap .toast { animation: none; }
+.has-gsap .skeleton { animation: none; }
+.has-gsap .kdp-node.is-current { animation: none; }
+
+/* 白底的层级：深色主题靠亮度差，白底必须靠投影把"浮起来的东西"托住 */
+.panel-result, .kpi, .entry-card, .panel-task { box-shadow: var(--shadow-1); }
+.toast { box-shadow: var(--shadow-2); }
+.drawer { box-shadow: var(--shadow-3); }
+
+/* 白底下"代码"需要纸面底色，否则与正文糊在一起 */
+.run-out pre {
+  background-color: var(--code-bg);
+  border: 1px solid var(--code-line);
+  border-radius: var(--r-sm);
+  padding: var(--sp-3);
+}
+
+/* 白底下"选中"要更明确：深色主题里亮度差本身就够了，白底需要描边 + 淡底 */
+.env-pill.is-active, .mode-pill.is-active {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-1));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  color: var(--text);
+}
