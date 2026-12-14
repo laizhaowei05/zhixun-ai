@@ -1,12 +1,14 @@
 """将计划书 Markdown 转为 docx（仅支持本项目用到的语法子集）。"""
+import os
 import re
 import sys
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Pt, RGBColor
 
-SRC = r"C:\Users\L\Desktop\lzw\01_计划书_智训_初赛版.md"
-DST = r"C:\Users\L\Desktop\lzw\01_计划书_智训_初赛版.docx"
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(_ROOT, "01_计划书_智训_初赛版.md")
+DST = os.path.join(_ROOT, "01_计划书_智训_初赛版.docx")
 
 
 def add_runs(par, text):

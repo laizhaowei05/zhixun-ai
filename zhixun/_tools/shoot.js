@@ -7,7 +7,7 @@ const path = require('path');
 const fs = require('fs');
 
 const BASE = process.argv[2] || 'http://127.0.0.1:8777';
-const OUT = process.argv[3] || 'C:/Users/L/Desktop/lzw/shots';
+const OUT = process.argv[3] || path.join(__dirname, '..', '..', 'shots');
 
 const pwPath = path.join(process.env.TEMP, 'zxrender', 'node_modules', 'playwright');
 const { chromium } = require(pwPath);

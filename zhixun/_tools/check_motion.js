@@ -15,8 +15,8 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const LIB = 'C:/Users/L/Desktop/lzw/zhixun/static/lib/';
-const JS = 'C:/Users/L/Desktop/lzw/zhixun/static/js/';
+const LIB = path.join(__dirname, '..', 'static', 'lib') + path.sep;
+const JS = path.join(__dirname, '..', 'static', 'js') + path.sep;
 
 let pass = 0, fail = 0;
 function check(name, cond, detail) {
